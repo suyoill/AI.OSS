@@ -65,13 +65,18 @@ class CCAClassifier:
 
 @dataclass
 class FBCCAClassifier:
-    """필터 뱅크 CCA. 하위 대역 m의 통과 대역은 [m x band_step, upper_hz]."""
+    """필터 뱅크 CCA. 하위 대역 m의 통과 대역은 [band_start + (m-1) x band_step, upper_hz].
+
+    band_start를 주지 않으면 band_step과 같다(8, 16, 24, ... Hz에서 시작).
+    자극 주파수가 높으면(예: 30Hz 이상) band_start를 가장 낮은 자극 주파수 바로 아래로 둔다.
+    """
 
     freqs: tuple[float, ...]
     fs: float
     n_harmonics: int = 4
     n_bands: int = 5
     band_step: float = 8.0
+    band_start: float | None = None
     upper_hz: float = 88.0
     a: float = 1.25
     b: float = 0.25
@@ -85,8 +90,9 @@ class FBCCAClassifier:
         stop_hi = min(upper + 10.0, nyq * 0.95)
         self.n_harmonics = max(1, min(self.n_harmonics, int((nyq - 1) // max(self.freqs))))
         self._sos = []
-        for m in range(1, self.n_bands + 1):
-            lo = m * self.band_step
+        start = self.band_step if self.band_start is None else self.band_start
+        for m in range(self.n_bands):
+            lo = start + m * self.band_step
             if lo >= upper - 4:
                 break
             wp = [lo, upper]

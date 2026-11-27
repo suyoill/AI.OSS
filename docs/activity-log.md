@@ -25,6 +25,7 @@
 | 2026-11-27 | 발표 덱을 글 위주에서 그림과 그래프 위주로 바꿈: 결과 그래프 4장, 설명 그림 5장, 구상 이미지 2장 | `scripts/make_deck_figures.py`, `docs/presentation/deck/assets` |
 | 2026-11-27 | 게시된 덱 20장을 모두 열어 확인: 낱말 중간에서 끊기던 줄바꿈을 고치고, 과정 장을 칩·막대·숫자로, 정리 표의 상태를 기호와 색으로 바꿈 | `docs/presentation/deck/README.md`, `docs/presentation/deck/slides` |
 | 2026-11-27 | 보정 기록으로 학습하는 판별 모델(리만 거리)을 만들어 학습 없는 방식과 견줌. 그릴미 2회로 점검(아래 9·10차). 평균은 학습 없는 방식이 높았고, 반응이 약한 사람에게만 효과가 컸다 | `src/eegxr/riemann.py`, `scripts/run_trained_decoder.py`, 시험 124개 |
+| 2026-11-27 | 눈에 덜 거슬리는 자극을 다른 공개 뇌파로 평가: 밝기가 변하는 폭을 30%로 줄여도 2초 창 95.0% → 90.4%(4명), 빠른 깜빡임은 61.5% → 50.3%(12명) | `scripts/run_stimulus_comfort.py`, `docs/results/stimulus_*` |
 | 2026-11-27 | 내년 계획을 정함: 운동 상상으로 확정, 틀린 결과의 자동 취소, 부호로 깜빡이는 자극. 특허 명세서에 변형예로 먼저 넣음 | `docs/final-report.md` 7절 |
 | 2026-12-03 | 최종발표(예정) | 발표 자료 |
 

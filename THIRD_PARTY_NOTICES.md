@@ -31,6 +31,8 @@ GPL 계열 코드(예: MetaBCI)는 참고만 하고 섞지 않는다.
 - CCA: Lin, Z., Zhang, C., Wu, W., Gao, X. (2006). Frequency recognition based on canonical correlation analysis for SSVEP-based BCIs. IEEE Trans. Biomed. Eng. 53(12), 2610-2614.
 - FBCCA: Chen, X., Wang, Y., Gao, S., Jung, T.-P., Gao, X. (2015). Filter bank canonical correlation analysis for implementing a high-speed SSVEP-based brain-computer interface. J. Neural Eng. 12(4), 046008.
 - ITR: Wolpaw, J. R. et al. (2002). Brain-computer interfaces for communication and control. Clin. Neurophysiol. 113(6), 767-791.
+- 리만 거리로 판별(MDM): Barachant, A., Bonnet, S., Congedo, M., Jutten, C. (2012). Multiclass brain-computer interface classification by Riemannian geometry. IEEE Trans. Biomed. Eng. 59(4), 920-928. SSVEP에 쓰는 방법은 아래 Kalunga 등(2016)을 따랐다.
+- 리만 평균: Moakher, M. (2005). A differential geometric approach to the geometric mean of symmetric positive-definite matrices. SIAM J. Matrix Anal. Appl. 26(3), 735-747.
 
 ## 공개 데이터
 
@@ -39,6 +41,11 @@ GPL 계열 코드(예: MetaBCI)는 참고만 하고 섞지 않는다.
   - 데이터 파일은 이 저장소에 넣지 않는다. `scripts/download_kalunga2016.py`로 각자 받는다.
   - `docs/results`의 kalunga·person 그림과 표는 이 데이터로 계산한 결과이며, 그림마다 출처를 적었다.
   - 이 데이터의 파일은 진폭 단위가 맞지 않아(수 mV로 읽힘) 크기는 상대값으로만 썼다.
+- 변조 깊이를 낮춘 자극과 빠른 깜빡임의 SSVEP 데이터: Ladouce, S., Darmet, L., Torre Tresols, J. J., Velut, S., Ferraro, G., Dehais, F. (2022). Improving user experience of SSVEP BCI through low amplitude depth and high frequency stimuli design. Scientific Reports 12, 8865. https://doi.org/10.1038/s41598-022-12733-0
+  - 데이터: https://doi.org/10.5281/zenodo.5907009 (**CC BY-NC-SA 4.0, 비상업**). 변조 깊이 실험(4명)과 주파수 실험(12명)에서 뒤통수 쪽 8채널만 썼다.
+  - 비상업 조건이므로 판별기를 평가하는 데에만 썼다. 데이터 파일과 그것을 가공한 신호는 이 저장소에 넣지 않는다. 상업적인 용도로는 쓸 수 없다.
+  - `scripts/download_ladouce2022.py`로 각자 받고, 공개된 검사합(md5)으로 확인한다.
+  - `docs/results`의 stimulus 그림과 표는 이 데이터로 계산한 판별 정확도이며, 그림에 출처를 적었다.
 - EarSet 데이터셋: Montanari, A., Ferlini, A., Balaji, A. N., Mascolo, C., Kawsar, F. (2023). EarSet: A Multi-Modal Dataset for Studying the Impact of Head and Facial Movements on In-Ear PPG Signals. Scientific Data 10, 850.
   - 데이터: https://doi.org/10.5281/zenodo.8142332 (CC-BY-4.0). 귀 안 관성 센서 기록만 썼다.
   - 데이터 파일은 이 저장소에 넣지 않는다. `scripts/download_earset.py`로 각자 받는다.

@@ -36,6 +36,21 @@ def test_fbcca_beats_chance_on_synthetic_noise():
     assert correct >= 30  # 우연 수준은 10/40
 
 
+def test_fbcca_filter_bank_can_start_above_low_frequencies():
+    # 자극이 30Hz보다 높을 때: 알파 대역의 큰 배경 활동을 필터 뱅크에서 빼고도 맞혀야 한다
+    fs, freqs = 500.0, (32.0, 36.0, 40.0, 44.0)
+    t = np.arange(1000) / fs
+    rng = np.random.default_rng(5)
+    alpha = 4.0 * np.sin(2 * np.pi * 10.0 * t + rng.uniform(0, 6.28, size=(8, 1)))
+    clf = FBCCAClassifier(freqs, fs, n_harmonics=2, n_bands=3, band_start=28.0, upper_hz=125.0)
+    assert clf.n_bands == 3
+    for k, f in enumerate(freqs):
+        X = 0.3 * np.sin(2 * np.pi * f * t + 0.4) + alpha + rng.normal(size=(8, 1000))
+        assert clf.predict(X) == k
+    # 기본값은 지금까지와 같다(8, 16, 24, 32, 40Hz에서 시작)
+    assert FBCCAClassifier(FREQS, FS).n_bands == FBCCAClassifier(FREQS, FS, band_start=8.0).n_bands == 5
+
+
 def test_selection_rule_needs_consecutive_agreement():
     rule = SelectionRule(margin=0.2, n_consecutive=2)
     clear = np.array([0.1, 0.9, 0.1, 0.1])
