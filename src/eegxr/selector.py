@@ -147,8 +147,9 @@ class PersonSelector:
                 return dev
         return None
 
-    # ---- 근육 수축 사건 입력(confirm.ClenchDetector의 출력)
+    # ---- 확정 입력 사건: 턱 힘주기(confirm.ClenchDetector)나 고개 동작(motion.to_confirm_events)
     def on_clench(self, kind: str, t: float, *info) -> Command | None:
+        """kind: "onset" 시작(고정) / "confirm" 확정 / "release"·"reject" 확정 아님 / "cancel" 선택 취소."""
         if kind == "onset":
             self._onset = t
             if self.cfg.use_freeze:
@@ -162,6 +163,9 @@ class PersonSelector:
             self.exclusions.prune(t - 2 * self.cfg.window_s - self.cfg.history_s)
         self._onset = None
         self.frozen, self._frozen_target = False, None
+        if kind == "cancel":  # 예: 고개를 가로저음
+            self._release(t, "cancelled")
+            return None
         if kind != "confirm":
             self.log.append(("unfrozen", t, kind))
             return None

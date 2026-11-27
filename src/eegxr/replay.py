@@ -22,6 +22,24 @@ class Scene:
         return not any(a <= t < b for a, b in self.hidden.get(dev, ()))
 
 
+class ScheduledDetector:
+    """미리 구해 둔 확정 사건을 제때 내보낸다(예: 이어폰 동작 기록에서 찾은 고개 동작).
+
+    events: [(내보낼 시각, 사건)] 사건은 ("onset", t0), ("confirm", t, 길이), ("cancel", t) 같은 꼴이다.
+    """
+
+    def __init__(self, events) -> None:
+        self._events = sorted(events, key=lambda e: e[0])
+        self._i = 0
+
+    def update(self, t: float, *levels) -> list[tuple]:
+        out = []
+        while self._i < len(self._events) and self._events[self._i][0] <= t:
+            out.append(self._events[self._i][1])
+            self._i += 1
+        return out
+
+
 @dataclass
 class ReplayResult:
     times: np.ndarray
