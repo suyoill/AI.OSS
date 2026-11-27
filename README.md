@@ -7,6 +7,7 @@
 **바라본 사람을 뇌파로 선택하고, 턱에 힘을 주어 확정하면, 그 사람의 XR 기기로 명령이 간다.**
 이 저장소는 그 방법의 구현과 검증 결과, 그리고 이를 받치는 뇌파 수집·판별 툴킷을 담는다.
 보드와 헤드셋이 나오기 전이라, 보드는 같은 패킷을 내는 에뮬레이터로, 뇌파는 **실제 공개 뇌파 12명 데이터**로 검증했다.
+같은 입력으로 손을 쓰지 않고 VR·AR·드론 FPV 화면을 오가는 기능도 넣었다(턱 두 번, 고개 기울이기).
 
 ## 한눈에 보기
 
@@ -38,6 +39,7 @@ flowchart LR
 | 사람이 늘면 깜빡임도 는다 | 정현파 변조, 변조 깊이와 총량(면적 × 깊이) 상한, 깜빡임 없는 대체 선택 방식 |
 | 두 사람이 서로를 고른다 | 확정 시각을 같은 시계로 맞춰 2초 안이면 공동 명령 |
 | 턱을 쓰기 어렵다 | 이어폰 동작 센서로 고개 끄덕임(확정)과 가로젓기(취소)를 인식한다 |
+| 두 손이 조종기에 묶여 화면을 바꿀 수 없다 | 턱 두 번으로 VR·AR·FPV 화면을 오간다(한 번은 사람에게 명령). 나갈 때는 고개 기울이기로도 된다 |
 
 ## 결과 요약
 
@@ -53,11 +55,15 @@ flowchart LR
 | 이어폰 동작 센서로 고개 동작 인식 (실제 기록 20명) | 끄덕임 **90.7%**, 가로젓기 **99.5%**, 서로 혼동 0건 |
 | 뇌파로 고르고 끄덕여 확정 (281번) | 맞는 사람에게 **75.4%**, 가로저어 취소 99.1% |
 | 실제 에어팟 기록 (공개 데이터, 한 사람) | 빠른 끄덕임 14번 중 13번, 가로젓기 8번 중 7번 인식 |
+| 턱 두 번으로 화면 전환 (295번) | **99.3%** 전환, 전환하려다 사람에게 나간 명령 2건(미루지 않으면 197건) |
+| 고개 기울이기로 화면 전환 (869번) | 80.8% 인식. VR 영상을 본 7.9시간에 잘못 인식 14번(가로젓기 281번) |
+| 뇌파만으로 화면 전환 | 표시자 2초 응시 72.4%, 눈 감기는 5초 안 43.0%(보조 수단) |
 | 깜빡임 총량 상한 (무작위 장면 1만 개) | 상한 초과 10.6% → 0% |
 | 무선 손실 흉내 (0~5%) | 넣은 결측 수 = 찾은 결측 수 (4조건 모두) |
-| 시험 | 102개 통과 (GitHub Actions, Python 3.11·3.12) |
+| 시험 | 118개 통과 (GitHub Actions, Python 3.11·3.12) |
 
 뇌파와 시선 전환은 실제 기록이고, 가림과 턱 힘주기는 가정(장면 대본, 합성 근전도)이다. 고개 동작은 실제 이어폰 기록이다.
+화면 전환은 이 기록들과 VR 헤드셋의 머리 움직임 기록(48명), 눈을 뜨고 감은 뇌파(109명)를 재생해 쟀다. 실제 헤드셋과 드론으로 한 실험은 아니다.
 남은 문제도 그대로 적었다. 턱 힘주기를 넣지 않은 141.6분 재생에서 근육 잡음 때문에 의도하지 않은 명령이 5건 나갔고, 12명 중 한 명은 전달률이 8%였다.
 
 ![한 장면](docs/results/person_timeline.png)
@@ -70,6 +76,7 @@ flowchart LR
 | `selector` | 사람 선택 상태 기계(후보 한정, 선택 상태, 판별 고정, 명령), 상호 선택 |
 | `confirm` | 뇌파 전극의 30~90Hz로 턱 힘주기 검출(두 임계값, 지속 시간, 좌우) |
 | `motion` | 이어폰·헤드셋 관성 센서로 고개 끄덕임·가로젓기 인식, 에어팟 동작 기록(CSV) 읽기 |
+| `modes` | 화면 전환(VR·AR·FPV): 턱 한 번·두 번 구분, 전환 규칙, 표시자 응시, 끊긴 영상에서 돌아오기 |
 | `streaming` | 연속 뇌파용 FBCCA. 후보 주파수만 계산, 결측 구간 표시 |
 | `stimulus` | 정현파 자극, 변조 깊이·자극량 상한, 늦은 프레임 기록, 묶음 표시자 |
 | `clock` | 측정 회로 시계를 처리부 시계로 변환(t_p = a × t_m + b) |
@@ -89,7 +96,7 @@ flowchart LR
 python -m venv .venv
 .venv/Scripts/activate          # 맥·리눅스: source .venv/bin/activate
 pip install -e ".[dev,lsl,analysis]"
-pytest -q                                    # 시험 102개
+pytest -q                                    # 시험 118개
 python scripts/download_kalunga2016.py       # 공개 뇌파 110MB 받기
 python scripts/run_kalunga2016.py            # 판별기 평가
 python scripts/run_person_selection.py       # 사람 선택 재생 실험 (약 12분)
@@ -98,6 +105,11 @@ python scripts/run_earset_gestures.py        # 고개 동작 인식 평가 (약 
 python scripts/run_nod_confirm.py            # 뇌파로 고르고 끄덕여 확정
 python scripts/download_headtrack.py         # 공개된 실제 에어팟 동작 기록 41MB 받기
 python scripts/run_airpods_real.py           # 실제 에어팟 기록으로 확인
+python scripts/run_mode_switch.py            # 화면 전환: 턱 두 번, 표시자 응시 (약 12분)
+python scripts/download_avtrack360.py        # 공개 VR 헤드셋 머리 회전 기록 46MB 받기
+python scripts/run_head_switch.py            # 화면 전환: 고개 기울이기
+python scripts/download_eegbci.py            # 눈 뜬·감은 공개 뇌파 280MB 받기
+python scripts/run_eyes_closed.py            # 화면 전환: 눈 감기
 python scripts/run_logic_sims.py             # 깜빡임 총량, 상호 선택
 python scripts/run_simulations.py            # 합성 신호 시뮬레이션
 ```
@@ -119,6 +131,18 @@ for event in detector.update(t, emg_left, emg_right):
     command = selector.on_clench(*event)           # 확정이면 Command(보낸 장치, 받을 장치)
 ```
 
+화면 전환까지 쓰려면 턱 사건을 한 번·두 번으로 갈라 보낸다(위의 마지막 두 줄 대신).
+
+```python
+from eegxr.modes import ClenchPattern, ModeSwitch, dispatch_clench
+
+pattern, view = ClenchPattern(), ModeSwitch(immersive="fpv")    # "vr" 또는 "fpv"
+view.on_frame(t)                                   # 드론 영상의 새 프레임이 올 때마다
+events = dispatch_clench(pattern.update(t, detector.update(t, emg_left, emg_right)), selector, view)
+events += view.tick(t)                             # 영상이 0.5초 넘게 끊기면 바깥 화면으로 돌아온다
+# 턱 한 번 -> ("command", t, Command), 턱 두 번 -> ("switch", t, 이전 화면, 이후 화면, 이유)
+```
+
 ## 폴더
 
 ```
@@ -137,6 +161,7 @@ config/           시험용 LSL 설정(이 PC 안에서만 찾기)
 | 사람 선택 기술(추적 끊김, 판별 고정, 턱 확정, 상호 선택, 자극량 상한) | 구현, 실제 뇌파 재생으로 검증 |
 | 실제 공개 뇌파 검증 | 완료 (2초 85.3%) |
 | 몸동작 입력(고개 끄덕임·가로젓기) | 구현, 실제 이어폰 기록 30명으로 검증, 공개된 실제 에어팟 기록(한 사람)으로 확인 |
+| 화면 전환(VR·AR·FPV): 턱 두 번, 고개 기울이기, 표시자 응시, 눈 감기 | 구현, 실제 뇌파와 실제 머리 움직임 기록으로 검증. 헤드셋·드론 연결은 다음 단계 |
 | ADS1299 + ESP32-S3 보드·펌웨어 | 다음 단계 (패킷 규격과 에뮬레이터는 준비됨) |
 | Unity·Quest 화면 표시자와 2인 데모 | 다음 단계 |
 | 업스트림 기여 (BrainFlow, LSL4Unity) | 초안 준비, 재현 뒤 제출 → [CONTRIBUTIONS.md](CONTRIBUTIONS.md) |
@@ -145,6 +170,7 @@ config/           시험용 LSL 설정(이 PC 안에서만 찾기)
 
 - 깜빡이는 시각 자극은 광과민성 발작을 일으킬 수 있다. 사용 전에 광과민성 여부를 확인하고, 발표·시연 장소에서는 자극 화면을 띄우지 않는다.
 - 자작 뇌파 보드는 배터리로만 구동하고, 전극 모사 부하 시험과 전기 안전 점검을 통과한 뒤에만 사람이 착용한다.
+- 화면 전환 기능은 실제 드론으로 시험하지 않았다. 국내에서 드론을 맨눈으로 볼 수 없는 범위에서 날리려면 특별비행승인이 필요하다(항공안전법 제129조 제5항). 비행 전에 최신 기준을 확인한다.
 
 ## 기록과 협업
 
@@ -155,5 +181,5 @@ config/           시험용 LSL 설정(이 PC 안에서만 찾기)
 
 ## 특허와 라이선스
 
-- 사람 선택 방법은 특허 출원을 준비 중이다(2026-11-27 기준, 아직 출원 전).
-- 코드는 MIT. 공개 데이터(Kalunga2016, EarSet, headtrack-desktop 기록)는 CC-BY-4.0이며 이 저장소에 넣지 않는다.
+- 사람 선택 방법과 화면 전환 방법은 특허 출원을 준비 중이다(2026-11-27 기준, 아직 출원 전).
+- 코드는 MIT. 공개 데이터(Kalunga2016, EarSet, headtrack-desktop 기록, AVTrack360은 CC-BY-4.0, PhysioNet 뇌파는 ODC-By 1.0)는 이 저장소에 넣지 않는다.

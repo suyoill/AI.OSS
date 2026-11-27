@@ -47,3 +47,12 @@ GPL 계열 코드(예: MetaBCI)는 참고만 하고 섞지 않는다.
   - `runs/`의 기록은 CC BY 4.0. 에어팟 맥스 2의 동작 기록(airpods.csv)과 지시 구간 시각(events.csv)만 썼다.
   - 데이터 파일은 이 저장소에 넣지 않는다. `scripts/download_headtrack.py`로 각자 받는다(커밋 198e6b8 고정).
   - `docs/results`의 airpods 그림과 표는 이 데이터로 계산한 결과이며, 그림에 출처를 적었다. `airpods_steps.csv`의 지시 문구(text 열)는 이 기록의 것을 그대로 옮겼다.
+- EEG Motor Movement/Imagery Dataset (PhysioNet): Schalk, G., McFarland, D. J., Hinterberger, T., Birbaumer, N., Wolpaw, J. R. (2004). BCI2000: A General-Purpose Brain-Computer Interface (BCI) System. IEEE Trans. Biomed. Eng. 51(6), 1034-1043. Goldberger, A. L. et al. (2000). PhysioBank, PhysioToolkit, and PhysioNet. Circulation 101(23), e215-e220.
+  - 데이터: https://doi.org/10.13026/C28G6P (Open Data Commons Attribution License v1.0). 109명의 눈 뜬 기록(R01)과 눈 감은 기록(R02)에서 후두부 8채널만 썼다.
+  - 데이터 파일은 이 저장소에 넣지 않는다. `scripts/download_eegbci.py`로 각자 받고, 공개된 SHA-256 값으로 확인한다.
+  - `docs/results`의 mode_eyes 그림과 표는 이 데이터로 계산한 결과이며, 그림에 출처를 적었다.
+- AVTrack360: Fremerey, S., Singla, A., Meseberg, K., Raake, A. (2018). AVTrack360: An open dataset and software recording people's head rotations watching 360° videos on an HMD. ACM Multimedia Systems Conference (MMSys '18).
+  - 데이터: https://doi.org/10.5281/zenodo.1220403 (CC BY 4.0). 48명이 HTC Vive로 360도 영상을 보는 동안의 머리 회전 기록(JSON)만 썼다.
+  - 같은 저장소의 기록·평가 프로그램(GPL-3.0)과 재생 프로그램은 받지도 쓰지도 않았다.
+  - 데이터 파일은 이 저장소에 넣지 않는다. `scripts/download_avtrack360.py`로 각자 받는다(커밋 b0585d6 고정).
+  - `docs/results/mode_head_summary.json`의 VR 시청 결과는 이 데이터로 계산한 것이다.
