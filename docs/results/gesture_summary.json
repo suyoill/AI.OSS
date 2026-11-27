@@ -210,5 +210,29 @@
       }
     },
     "seated_false_nod_shake_per_min": 0.061
+  },
+  "with_gate_shake_3_moves": {
+    "recall": {
+      "nod": 0.9074,
+      "shake": 0.9201,
+      "tilt": 0.8078
+    },
+    "confusion": {
+      "nod": {
+        "nod": 627,
+        "none": 64
+      },
+      "shake": {
+        "shake": 772,
+        "none": 67
+      },
+      "tilt": {
+        "none": 160,
+        "tilt": 702,
+        "shake": 7
+      }
+    },
+    "seated_false_nod_shake_per_min": 0.038,
+    "speaking_false_nod_shake_per_min": 0.597
   }
 }

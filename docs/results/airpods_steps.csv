@@ -1,0 +1,529 @@
+session,dev,category,text,seconds,nod,shake,tilt
+20261015T063036Z_ht_pilot,False,hold,Face the screen and hold still,10.0,0,0,0
+20261015T063036Z_ht_pilot,False,turn_slow,Turn slowly left and right; a few times,20.0,0,0,0
+20261015T063036Z_ht_pilot,False,nod_slow,Nod slowly up and down; a few times,15.0,0,0,0
+20261015T063036Z_ht_pilot,False,tilt_slow,Tilt your head slowly to each shoulder,15.0,0,0,0
+20261015T063036Z_ht_pilot,False,hold,Face the screen and hold still,5.0,0,0,0
+20261015T063036Z_ht_pilot,False,hold,Turn about 30 degrees left and hold,5.0,0,0,0
+20261015T063036Z_ht_pilot,False,hold,Face the screen,3.0,0,0,0
+20261015T063036Z_ht_pilot,False,hold,Turn about 30 degrees right and hold,5.0,0,0,0
+20261015T063036Z_ht_pilot,False,hold,Face the screen,3.0,0,0,0
+20261015T063036Z_ht_pilot,False,hold,Look up and hold,5.0,0,0,0
+20261015T063036Z_ht_pilot,False,hold,Face the screen,3.0,0,0,0
+20261015T063036Z_ht_pilot,False,hold,Look down and hold,5.0,0,0,0
+20261015T063036Z_ht_pilot,False,hold,Face the screen,3.0,0,0,0
+20261015T063036Z_ht_pilot,False,glance,Hold still; then snap your head quickly to the left and back. Repeat,12.0,2,0,3
+20261015T063036Z_ht_pilot,False,hold,Face the screen and hold still,3.0,0,0,0
+20261015T063036Z_ht_pilot,False,shake,Quick head shakes; left and right,8.0,0,1,0
+20261015T063036Z_ht_pilot,False,hold,Face the screen and hold still,5.0,0,0,0
+20261015T063036Z_ht_pilot,False,hold,Turn as far left as is comfortable; then as far right,10.0,0,0,0
+20261015T063036Z_ht_pilot,False,hold,Face the screen and hold still,10.0,0,0,0
+20261015T063947Z_ht_snaps,False,hold,Face the screen and hold still,5.0,0,0,0
+20261015T063947Z_ht_snaps,False,glance,Quick look left; then back to the screen,3.0,0,1,0
+20261015T063947Z_ht_snaps,False,hold,Hold still,3.0,0,0,0
+20261015T063947Z_ht_snaps,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261015T063947Z_ht_snaps,False,hold,Hold still,3.0,0,0,0
+20261015T063947Z_ht_snaps,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261015T063947Z_ht_snaps,False,hold,Hold still,3.0,0,0,0
+20261015T063947Z_ht_snaps,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261015T063947Z_ht_snaps,False,hold,Hold still,3.0,0,0,0
+20261015T063947Z_ht_snaps,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261015T063947Z_ht_snaps,False,hold,Face the screen and hold still,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Face the screen and hold still,10.0,0,0,0
+20261015T073717Z_ht_core,True,turn_slow,Turn slowly left and right,10.0,0,0,0
+20261015T073717Z_ht_core,True,nod_slow,Nod slowly up and down,10.0,1,0,0
+20261015T073717Z_ht_core,True,tilt_slow,Tilt your head slowly to each shoulder,10.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Face the screen and hold still,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Turn a little left and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Turn about 30 degrees left and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Turn about 45 degrees left and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Turn as far left as the screen edge and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Face the screen and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Turn a little right and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Turn about 30 degrees right and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Turn about 45 degrees right and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Turn as far right as the screen edge and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Face the screen and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Look a little up and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Look further up and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Face the screen and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Look a little down and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Look further down and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Face the screen and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Look up and to the left and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Look up and to the right and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Look down and to the left and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Look down and to the right and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Face the screen and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,turn_slow,Slow turns; left and right,15.0,0,0,0
+20261015T073717Z_ht_core,True,turn_fast,Medium speed turns; left and right,10.0,0,0,0
+20261015T073717Z_ht_core,True,turn_fast,Fast turns; left and right,8.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Face the screen and hold still,5.0,0,0,0
+20261015T073717Z_ht_core,True,nod_slow,Slow nods; up and down,12.0,0,0,0
+20261015T073717Z_ht_core,True,nod_fast,Medium speed nods,8.0,1,0,0
+20261015T073717Z_ht_core,True,nod_fast,Fast nods,6.0,1,0,0
+20261015T073717Z_ht_core,True,hold,Face the screen and hold still,5.0,0,0,0
+20261015T073717Z_ht_core,True,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Hold still,3.0,0,0,0
+20261015T073717Z_ht_core,True,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Hold still,3.0,0,0,0
+20261015T073717Z_ht_core,True,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Hold still,3.0,0,0,0
+20261015T073717Z_ht_core,True,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Hold still,3.0,0,0,0
+20261015T073717Z_ht_core,True,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Hold still,3.0,0,0,0
+20261015T073717Z_ht_core,True,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Hold still,3.0,0,0,0
+20261015T073717Z_ht_core,True,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Hold still,3.0,0,0,0
+20261015T073717Z_ht_core,True,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Hold still,3.0,0,0,0
+20261015T073717Z_ht_core,True,shake,Quick head shakes; left and right,8.0,0,1,0
+20261015T073717Z_ht_core,True,hold,Face the screen and hold still,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Turn as far left as is comfortable and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Face the screen,3.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Turn as far right as is comfortable and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Face the screen,3.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Look as far up as is comfortable and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Face the screen,3.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Look as far down as is comfortable and hold,5.0,0,0,0
+20261015T073717Z_ht_core,True,hold,Face the screen and hold still,10.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Face the screen and hold still,10.0,0,0,0
+20261015T074821Z_ht_core,False,turn_slow,Turn slowly left and right,10.0,0,0,0
+20261015T074821Z_ht_core,False,nod_slow,Nod slowly up and down,10.0,0,0,0
+20261015T074821Z_ht_core,False,tilt_slow,Tilt your head slowly to each shoulder,10.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Turn a little left and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Turn about 30 degrees left and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Turn about 45 degrees left and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Turn as far left as the screen edge and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Turn a little right and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Turn about 30 degrees right and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Turn about 45 degrees right and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Turn as far right as the screen edge and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Look a little up and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Look further up and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Look a little down and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Look further down and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Look up and to the left and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Look up and to the right and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Look down and to the left and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Look down and to the right and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,turn_slow,Slow turns; left and right,15.0,0,0,0
+20261015T074821Z_ht_core,False,turn_fast,Medium speed turns; left and right,10.0,0,0,0
+20261015T074821Z_ht_core,False,turn_fast,Fast turns; left and right,8.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261015T074821Z_ht_core,False,nod_slow,Slow nods; up and down,12.0,0,0,0
+20261015T074821Z_ht_core,False,nod_fast,Medium speed nods,8.0,1,0,0
+20261015T074821Z_ht_core,False,nod_fast,Fast nods,6.0,1,0,0
+20261015T074821Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261015T074821Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261015T074821Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261015T074821Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261015T074821Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261015T074821Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261015T074821Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261015T074821Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261015T074821Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261015T074821Z_ht_core,False,shake,Quick head shakes; left and right,8.0,0,1,0
+20261015T074821Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Turn as far left as is comfortable and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Turn as far right as is comfortable and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Look as far up as is comfortable and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Look as far down as is comfortable and hold,5.0,0,0,0
+20261015T074821Z_ht_core,False,hold,Face the screen and hold still,10.0,0,0,0
+20261015T075825Z_ht_drift,False,hold,Face the screen and hold still,10.0,0,0,0
+20261015T075825Z_ht_drift,False,desk,Normal desk work. Keep your face toward the screen,290.0,1,1,0
+20261015T075825Z_ht_drift,False,hold,Face the screen and hold still,10.0,0,0,0
+20261015T075825Z_ht_drift,False,desk,Normal desk work. Keep your face toward the screen,290.0,0,0,0
+20261015T075825Z_ht_drift,False,hold,Face the screen and hold still,10.0,0,0,0
+20261015T075825Z_ht_drift,False,desk,Normal desk work. Keep your face toward the screen,290.0,1,3,0
+20261015T075825Z_ht_drift,False,hold,Face the screen and hold still,10.0,0,0,0
+20261015T075825Z_ht_drift,False,desk,Normal desk work. Keep your face toward the screen,290.0,0,3,0
+20261015T075825Z_ht_drift,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T051220Z_ht_core,False,turn_slow,Turn slowly left and right,10.0,0,0,0
+20261023T051220Z_ht_core,False,nod_slow,Nod slowly up and down,10.0,0,0,0
+20261023T051220Z_ht_core,False,tilt_slow,Tilt your head slowly to each shoulder,10.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Turn a little left and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Turn about 30 degrees left and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Turn about 45 degrees left and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Turn as far left as the screen edge and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Turn a little right and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Turn about 30 degrees right and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Turn about 45 degrees right and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Turn as far right as the screen edge and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Look a little up and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Look further up and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Look a little down and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Look further down and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Look up and to the left and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Look up and to the right and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Look down and to the left and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Look down and to the right and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,turn_slow,Slow turns; left and right,15.0,0,0,0
+20261023T051220Z_ht_core,False,turn_fast,Medium speed turns; left and right,10.0,0,0,0
+20261023T051220Z_ht_core,False,turn_fast,Fast turns; left and right,8.0,0,1,0
+20261023T051220Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T051220Z_ht_core,False,nod_slow,Slow nods; up and down,12.0,0,0,0
+20261023T051220Z_ht_core,False,nod_fast,Medium speed nods,8.0,1,0,0
+20261023T051220Z_ht_core,False,nod_fast,Fast nods,6.0,1,0,0
+20261023T051220Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T051220Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,1,0
+20261023T051220Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051220Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,1,0
+20261023T051220Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051220Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051220Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051220Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051220Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051220Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051220Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051220Z_ht_core,False,shake,Quick head shakes; left and right,8.0,0,1,0
+20261023T051220Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Turn as far left as is comfortable and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Turn as far right as is comfortable and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Look as far up as is comfortable and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Look as far down as is comfortable and hold,5.0,0,0,0
+20261023T051220Z_ht_core,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T051904Z_ht_core,False,turn_slow,Turn slowly left and right,10.0,0,0,0
+20261023T051904Z_ht_core,False,nod_slow,Nod slowly up and down,10.0,0,0,0
+20261023T051904Z_ht_core,False,tilt_slow,Tilt your head slowly to each shoulder,10.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Turn a little left and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Turn about 30 degrees left and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Turn about 45 degrees left and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Turn as far left as the screen edge and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Turn a little right and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Turn about 30 degrees right and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Turn about 45 degrees right and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Turn as far right as the screen edge and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Look a little up and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Look further up and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Look a little down and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Look further down and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Look up and to the left and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Look up and to the right and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Look down and to the left and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Look down and to the right and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,turn_slow,Slow turns; left and right,15.0,0,0,0
+20261023T051904Z_ht_core,False,turn_fast,Medium speed turns; left and right,10.0,0,0,0
+20261023T051904Z_ht_core,False,turn_fast,Fast turns; left and right,8.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T051904Z_ht_core,False,nod_slow,Slow nods; up and down,12.0,1,0,0
+20261023T051904Z_ht_core,False,nod_fast,Medium speed nods,8.0,1,0,0
+20261023T051904Z_ht_core,False,nod_fast,Fast nods,6.0,1,0,0
+20261023T051904Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T051904Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051904Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051904Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051904Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051904Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051904Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051904Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051904Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T051904Z_ht_core,False,shake,Quick head shakes; left and right,8.0,0,1,0
+20261023T051904Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Turn as far left as is comfortable and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Turn as far right as is comfortable and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Look as far up as is comfortable and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Look as far down as is comfortable and hold,5.0,0,0,0
+20261023T051904Z_ht_core,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T062208Z_ht_drift,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T062208Z_ht_drift,False,desk,Normal desk work. Keep your face toward the screen,290.0,1,2,0
+20261023T062208Z_ht_drift,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T062208Z_ht_drift,False,desk,Normal desk work. Keep your face toward the screen,290.0,1,0,0
+20261023T062208Z_ht_drift,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T062208Z_ht_drift,False,desk,Normal desk work. Keep your face toward the screen,290.0,0,2,0
+20261023T062208Z_ht_drift,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T062208Z_ht_drift,False,desk,Normal desk work. Keep your face toward the screen,290.0,1,0,1
+20261023T062208Z_ht_drift,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T075304Z_ht_core,False,turn_slow,Turn slowly left and right,10.0,0,0,0
+20261023T075304Z_ht_core,False,nod_slow,Nod slowly up and down,10.0,0,0,0
+20261023T075304Z_ht_core,False,tilt_slow,Tilt your head slowly to each shoulder,10.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Turn a little left and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Turn about 30 degrees left and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Turn about 45 degrees left and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Turn as far left as the screen edge and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Turn a little right and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Turn about 30 degrees right and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Turn about 45 degrees right and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Turn as far right as the screen edge and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Look a little up and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Look further up and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Look a little down and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Look further down and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Look up and to the left and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Look up and to the right and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Look down and to the left and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Look down and to the right and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,turn_slow,Slow turns; left and right,15.0,0,0,0
+20261023T075304Z_ht_core,False,turn_fast,Medium speed turns; left and right,10.0,0,0,0
+20261023T075304Z_ht_core,False,turn_fast,Fast turns; left and right,8.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T075304Z_ht_core,False,nod_slow,Slow nods; up and down,12.0,0,0,0
+20261023T075304Z_ht_core,False,nod_fast,Medium speed nods,8.0,0,0,0
+20261023T075304Z_ht_core,False,nod_fast,Fast nods,6.0,1,0,0
+20261023T075304Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T075304Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,1,0
+20261023T075304Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T075304Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T075304Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T075304Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T075304Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T075304Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T075304Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T075304Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T075304Z_ht_core,False,shake,Quick head shakes; left and right,8.0,0,1,0
+20261023T075304Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Turn as far left as is comfortable and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Turn as far right as is comfortable and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Look as far up as is comfortable and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Look as far down as is comfortable and hold,5.0,0,0,0
+20261023T075304Z_ht_core,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T082015Z_ht_core,False,turn_slow,Turn slowly left and right,10.0,0,0,0
+20261023T082015Z_ht_core,False,nod_slow,Nod slowly up and down,10.0,0,0,0
+20261023T082015Z_ht_core,False,tilt_slow,Tilt your head slowly to each shoulder,10.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Turn a little left and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Turn about 30 degrees left and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Turn about 45 degrees left and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Turn as far left as the screen edge and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Turn a little right and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Turn about 30 degrees right and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Turn about 45 degrees right and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Turn as far right as the screen edge and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Look a little up and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Look further up and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Look a little down and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Look further down and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Look up and to the left and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Look up and to the right and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Look down and to the left and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Look down and to the right and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,turn_slow,Slow turns; left and right,15.0,0,0,0
+20261023T082015Z_ht_core,False,turn_fast,Medium speed turns; left and right,10.0,0,0,0
+20261023T082015Z_ht_core,False,turn_fast,Fast turns; left and right,8.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T082015Z_ht_core,False,nod_slow,Slow nods; up and down,12.0,0,0,0
+20261023T082015Z_ht_core,False,nod_fast,Medium speed nods,8.0,1,0,0
+20261023T082015Z_ht_core,False,nod_fast,Fast nods,6.0,1,0,0
+20261023T082015Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T082015Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T082015Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T082015Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T082015Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T082015Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T082015Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T082015Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T082015Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T082015Z_ht_core,False,shake,Quick head shakes; left and right,8.0,0,1,0
+20261023T082015Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Turn as far left as is comfortable and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Turn as far right as is comfortable and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Look as far up as is comfortable and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Look as far down as is comfortable and hold,5.0,0,0,0
+20261023T082015Z_ht_core,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T083336Z_ht_core,False,turn_slow,Turn slowly left and right,10.0,0,0,0
+20261023T083336Z_ht_core,False,nod_slow,Nod slowly up and down,10.0,0,0,0
+20261023T083336Z_ht_core,False,tilt_slow,Tilt your head slowly to each shoulder,10.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Turn a little left and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Turn about 30 degrees left and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Turn about 45 degrees left and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Turn as far left as the screen edge and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Turn a little right and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Turn about 30 degrees right and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Turn about 45 degrees right and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Turn as far right as the screen edge and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Look a little up and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Look further up and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Look a little down and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Look further down and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Look up and to the left and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Look up and to the right and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Look down and to the left and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Look down and to the right and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,turn_slow,Slow turns; left and right,15.0,0,0,0
+20261023T083336Z_ht_core,False,turn_fast,Medium speed turns; left and right,10.0,0,0,0
+20261023T083336Z_ht_core,False,turn_fast,Fast turns; left and right,8.0,0,1,0
+20261023T083336Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T083336Z_ht_core,False,nod_slow,Slow nods; up and down,12.0,0,0,0
+20261023T083336Z_ht_core,False,nod_fast,Medium speed nods,8.0,1,0,0
+20261023T083336Z_ht_core,False,nod_fast,Fast nods,6.0,1,0,0
+20261023T083336Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T083336Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T083336Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T083336Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T083336Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T083336Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T083336Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T083336Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T083336Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T083336Z_ht_core,False,shake,Quick head shakes; left and right,8.0,0,1,0
+20261023T083336Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Turn as far left as is comfortable and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Turn as far right as is comfortable and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Look as far up as is comfortable and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Look as far down as is comfortable and hold,5.0,0,0,0
+20261023T083336Z_ht_core,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Face the screen and hold still,10.0,0,0,0
+20261023T085519Z_ht_core,False,turn_slow,Turn slowly left and right,10.0,0,0,0
+20261023T085519Z_ht_core,False,nod_slow,Nod slowly up and down,10.0,0,0,0
+20261023T085519Z_ht_core,False,tilt_slow,Tilt your head slowly to each shoulder,10.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Turn a little left and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Turn about 30 degrees left and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Turn about 45 degrees left and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Turn as far left as the screen edge and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Turn a little right and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Turn about 30 degrees right and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Turn about 45 degrees right and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Turn as far right as the screen edge and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Look a little up and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Look further up and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Look a little down and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Look further down and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Look up and to the left and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Look up and to the right and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Look down and to the left and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Look down and to the right and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Face the screen and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,turn_slow,Slow turns; left and right,15.0,0,0,0
+20261023T085519Z_ht_core,False,turn_fast,Medium speed turns; left and right,10.0,0,0,0
+20261023T085519Z_ht_core,False,turn_fast,Fast turns; left and right,8.0,0,1,0
+20261023T085519Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T085519Z_ht_core,False,nod_slow,Slow nods; up and down,12.0,0,0,0
+20261023T085519Z_ht_core,False,nod_fast,Medium speed nods,8.0,1,0,0
+20261023T085519Z_ht_core,False,nod_fast,Fast nods,6.0,1,0,0
+20261023T085519Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T085519Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,1,0
+20261023T085519Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T085519Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T085519Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T085519Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T085519Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T085519Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T085519Z_ht_core,False,glance,Quick look left; then back to the screen,3.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T085519Z_ht_core,False,glance,Quick look right; then back to the screen,3.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Hold still,3.0,0,0,0
+20261023T085519Z_ht_core,False,shake,Quick head shakes; left and right,8.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Face the screen and hold still,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Turn as far left as is comfortable and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Turn as far right as is comfortable and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Look as far up as is comfortable and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Face the screen,3.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Look as far down as is comfortable and hold,5.0,0,0,0
+20261023T085519Z_ht_core,False,hold,Face the screen and hold still,10.0,0,0,0

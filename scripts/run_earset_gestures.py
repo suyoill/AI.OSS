@@ -248,6 +248,15 @@ def main() -> int:
                 rows.append({"participant": f"P{pid}", "ear": ear,
                              **{f"{g}_recall": round(d[g][0] / d[g][1], 4) if d[g][1] else "" for g in GESTURES},
                              **{f"{g}_n": d[g][1] for g in GESTURES}})
+    # 가로젓기를 "세 번 이상 왕복"으로 요구하면(실제 에어팟 기록에서 곁눈질이 가로젓기로 잡혀 추가한 비교)
+    best3 = {**best, "min_moves": {**best["min_moves"], "shake": 3}}
+    conf3, neg3, _ = evaluate(prep, detect_all(prep, TEST, best3), gate_g)
+    summary["with_gate_shake_3_moves"] = {
+        "recall": {g: round(v, 4) for g, v in recall_of(conf3).items()},
+        "confusion": {g: dict(conf3[g]) for g in GESTURES},
+        "seated_false_nod_shake_per_min": round(false_rate(neg3, SEATED), 3),
+        "speaking_false_nod_shake_per_min": round(false_rate(neg3, ("말하기",)), 3),
+    }
     with (OUT / "gesture_by_wearer.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
