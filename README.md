@@ -41,6 +41,18 @@ flowchart LR
 | 턱을 쓰기 어렵다 | 이어폰 동작 센서로 고개 끄덕임(확정)과 가로젓기(취소)를 인식한다 |
 | 두 손이 조종기에 묶여 화면을 바꿀 수 없다 | 턱 두 번으로 VR·AR·FPV 화면을 오간다(한 번은 사람에게 명령). 나갈 때는 고개 기울이기로도 된다 |
 
+## AI 활용
+
+이 프로젝트에서 AI는 신호에서 사용자의 의도를 알아내는 데 쓴다.
+
+| 쓰는 곳 | 방법 | 확인한 기록 |
+|---|---|---|
+| 뇌파에서 바라보는 대상 판별 | CCA, FBCCA (학습 데이터가 필요 없다) | 실제 공개 뇌파 12명, 2초 창 85.3% |
+| 턱 힘주기 인식 | 뇌파 전극의 30~90Hz 세기와 지속 시간 | 실제 뇌파 + 합성 근전도 |
+| 고개 동작 인식 | 관성 센서의 회전 방향이 번갈아 바뀌는 규칙 | 실제 이어폰 기록 20명, 끄덕임 90.7% |
+
+값은 일부 기록으로 정하고 다른 기록으로만 평가했다. 사용자별 보정 데이터로 학습하는 판별 방법과의 비교, 카메라 영상에서 상대를 찾는 영상 인식은 아직 하지 않았다.
+
 ## 결과 요약
 
 자세한 내용과 그림: [docs/results](docs/results/README.md)
@@ -175,9 +187,9 @@ config/           시험용 LSL 설정(이 PC 안에서만 찾기)
 ## 기록과 협업
 
 - 결과보고서: [docs/final-report.md](docs/final-report.md) · 발표 대본: [docs/presentation/script.md](docs/presentation/script.md)
-- 활동 기록: [docs/activity-log.md](docs/activity-log.md) · AI 사용과 검증: [AI_USAGE.md](AI_USAGE.md)
+- 활동 기록: [docs/activity-log.md](docs/activity-log.md) · 개발 보조 AI 사용과 검증: [AI_USAGE.md](AI_USAGE.md)
 - 사용한 오픈소스·데이터와 라이선스: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
-- 변경은 기능 단위로 나누어 올리고, GitHub Actions가 시험을 자동으로 돌린다. AI가 만든 변경은 커밋에 표시한다.
+- 변경은 기능 단위로 나누어 올리고, GitHub Actions가 시험을 자동으로 돌린다. 개발 보조 AI가 만든 변경은 커밋에 표시한다.
 
 ## 특허와 라이선스
 

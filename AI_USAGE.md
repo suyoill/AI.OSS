@@ -1,4 +1,7 @@
-# AI 사용 기록과 검증 방법
+# 개발 보조 AI 사용 기록과 검증 방법
+
+이 문서는 개발할 때 보조로 쓴 생성형 AI의 사용 내역이다.
+활동분야의 'AI 활용', 곧 프로젝트 안에서 쓰는 AI 기술(뇌파 판별 모델, 동작 인식)은 [README](README.md#ai-활용)와 [docs/final-report.md](docs/final-report.md)에 있다.
 
 ## 쓴 AI와 맡긴 일
 
