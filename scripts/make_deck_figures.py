@@ -2,12 +2,13 @@
 
 그림은 화면에 보일 크기의 두 배 해상도, 투명 배경으로 docs/presentation/deck/assets에 저장한다.
 덱에 올릴 때는 이 파일들을 덱의 그림 저장소에 올리고 슬라이드에서 그 주소를 쓴다.
+결과 그래프 네 장은 한 장에 두 결과를 나란히 놓는 카드(좁은 카드 560x290, 넓은 카드 912x290)에 맞춘 크기다.
 
 - accuracy.png: 창 길이별 판별 정확도(kalunga_summary.json)
 - proof_timeline.png: 보던 사람이 가려진 직후에 확정한 한 장면(실제 뇌파 재생, 가림과 턱 힘주기는 장면 대본)
-- motion_trace.png: 실제 에어팟 기록에서 끄덕임과 가로젓기를 인식한 구간
+- motion_trace.png: 실제 에어팟 기록에서 끄덕임을 인식한 구간
 - switch_timeline.png: 턱 한 번은 명령, 턱 두 번은 화면 전환(실제 뇌파 재생, 턱 힘주기는 합성 근전도)
-- how_scene.png, problem_scene.png, core_*.png: 방법과 문제를 설명하는 그림(자료가 아니라 설명용 그림이다)
+- how_scene.png, core_*.png: 방법을 설명하는 그림(자료가 아니라 설명용 그림이다)
 
 사용법:
     python scripts/make_deck_figures.py [그림 이름 ...]
@@ -27,6 +28,7 @@ OUT = ROOT / "docs" / "presentation" / "deck" / "assets"
 
 INK, SUB, MUTE, LINE, TINT = "#17202B", "#4E5968", "#8B95A1", "#E1E5EA", "#F2F4F7"
 BLUE, BLUEBG, RED, REDBG = "#2F6BFF", "#EAF0FF", "#D93F45", "#FCECEC"
+GRAY, GRID = "#D3D9E1", "#D9DEE5"   # 흰 카드와 옅은 회색 카드 양쪽에서 보이는 중립색
 FS = 19   # 글자 크기(pt). 200dpi로 저장해 절반 크기로 보이므로 화면에서는 약 26px
 
 
@@ -57,23 +59,24 @@ def accuracy(plt):
     w = [1, 2, 3, 4, 5]
     fb = [100 * k[f"FBCCA_{i}s"][0] for i in w]
     cca = [100 * k[f"CCA_{i}s"][0] for i in w]
-    fig, ax = plt.subplots(figsize=(9.4, 5.31))
+    fig, ax = plt.subplots(figsize=(5.6, 2.9))
     ax.axhline(80, color=INK, lw=2, ls=(0, (5, 5)))
-    ax.text(0.84, 81.2, "목표 80%", va="bottom", ha="left", color=INK, fontsize=FS - 2)
-    ax.plot(w, cca, color=MUTE, lw=4, marker="o", ms=11, clip_on=False)
-    ax.plot(w, fb, color=BLUE, lw=6, marker="o", ms=14, clip_on=False)
-    ax.plot([2], [fb[1]], marker="o", ms=24, mfc="none", mec=BLUE, mew=3, clip_on=False)
-    ax.text(2, fb[1] + 5.0, f"2초 {fb[1]:.1f}%", ha="center", va="bottom", color=BLUE, fontsize=FS + 6)
-    ax.text(5.12, fb[-1] + 2.5, "FBCCA", va="center", ha="left", color=BLUE)
-    ax.text(5.12, cca[-1] - 0.5, "기본 방법\n(CCA)", va="center", ha="left", color=MUTE, linespacing=1.15)
-    ax.set(xlim=(0.8, 5.05), ylim=(50, 100), xticks=w, yticks=[50, 60, 70, 80, 90, 100])
+    ax.text(5.0, 78.0, "목표 80%", va="top", ha="right", color=INK, fontsize=FS - 3)
+    ax.plot(w, cca, color=MUTE, lw=3.5, marker="o", ms=9, clip_on=False)
+    ax.plot(w, fb, color=BLUE, lw=5, marker="o", ms=12, clip_on=False)
+    ax.plot([2], [fb[1]], marker="o", ms=21, mfc="none", mec=BLUE, mew=3, clip_on=False)
+    ax.text(1.84, fb[1] + 2.0, f"{fb[1]:.1f}%", ha="right", va="bottom", color=BLUE)
+    ax.text(5.18, fb[-1] + 2.0, "FBCCA", va="center", ha="left", color=BLUE, fontsize=FS - 3)
+    ax.text(5.18, cca[-1] - 2.0, "기본 CCA", va="center", ha="left", color=MUTE, fontsize=FS - 3)
+    ax.set(xlim=(0.8, 5.05), ylim=(50, 100), xticks=w, yticks=[60, 80, 100])
     ax.set_xticklabels([f"{i}초" for i in w])
-    ax.set_yticklabels([f"{v}%" for v in (50, 60, 70, 80, 90, 100)])
-    ax.grid(axis="y", color=LINE, lw=1.5)
+    ax.set_yticklabels(["60%", "80%", "100%"])
+    ax.tick_params(labelsize=FS - 2)
+    ax.grid(axis="y", color=GRID, lw=1.5)
     ax.set_axisbelow(True)
     ax.spines["left"].set_visible(False)
-    ax.set_xlabel("바라본 시간", labelpad=12)
-    fig.subplots_adjust(left=0.1, right=0.84, top=0.95, bottom=0.2)
+    ax.spines["bottom"].set_color(GRID)
+    fig.subplots_adjust(left=0.15, right=0.77, top=0.93, bottom=0.17)
     save(fig, "accuracy.png")
 
 
@@ -107,7 +110,7 @@ def looked_at(ax, P, ev, y, t0, t1, names):
     for (ta, ca), nxt in zip(stim, stim[1:] + [(stim[-1][0] + P.TRIAL_S, 0)]):
         a, b = max(ta, t0), min(nxt[0], t1)
         if b > a:
-            ax.barh(y, b - a - 0.06, left=a + 0.03, height=0.56, color=LINE, edgecolor="none")
+            ax.barh(y, b - a - 0.06, left=a + 0.03, height=0.56, color=GRAY, edgecolor="none")
             ax.text((a + b) / 2, y, names[P.DEV[P.CODE_F[ca]]], ha="center", va="center", color=INK)
 
 
@@ -133,27 +136,31 @@ def proof_timeline(plt):
     t0, t1 = c0["t"] - 6.0, c0["t"] + 4.6
     names = {P.PEERS[0]: "A", P.PEERS[1]: "B", P.PEERS[2]: "C"}
 
-    fig, axes = plt.subplots(2, 1, figsize=(8.6, 4.3), sharex=True)
-    for ax, mode, title, color in zip(axes, ("no_tracking_rule", "ours"), ("기준 방식", "본 방법"), (RED, BLUE)):
+    # 한 그림에 세 줄: 바라본 사람, 기준 방식이 고른 사람, 본 방법이 고른 사람
+    fig, ax = plt.subplots(figsize=(9.12, 2.9))
+    lanes(ax, t0, t1, [(2, "바라본 사람"), (1, "기준 방식 선택"), (0, "본 방법 선택")])
+    ax.tick_params(labelsize=FS - 2)
+    looked_at(ax, P, ev, 2, t0, t1, names)
+    for dev, sp in hidden.items():
+        for a, b in sp:
+            if b > t0 and a < t1:
+                ax.axvspan(a + P.STALE_S, b, color=RED, alpha=0.10, lw=0)
+                ax.text(c0["t"] + 0.14, 2.64, f"{names[dev]}가 가려짐", color=RED, va="center", fontsize=FS - 3)
+    ax.axvline(c0["t"], color=INK, lw=2.5, ls=(0, (4, 4)))
+    ax.text(c0["t"] - 0.14, 2.64, "턱에 힘", va="center", ha="right", fontsize=FS - 3)
+    for y, mode in ((1, "no_tracking_rule"), (0, "ours")):
         rr = res[mode]
-        lanes(ax, t0, t1, [(1, "바라본 사람"), (0, "선택된 사람")])
-        looked_at(ax, P, ev, 1, t0, t1, names)
-        spans(ax, rr.times, rr.selected, 0, t0, t1, lambda v: (BLUE, "white") if v else None, lambda v: names[int(v)])
-        for dev, sp in hidden.items():
-            for a, b in sp:
-                if b > t0 and a < t1:
-                    ax.axvspan(a + P.STALE_S, b, color=RED, alpha=0.10, lw=0)
-                    ax.text(c0["t"] + 0.14, 1.72, f"{names[dev]}가 가려짐", color=RED, va="center", fontsize=FS - 2)
-        ax.axvline(c0["t"], color=INK, lw=2.5, ls=(0, (4, 4)))
-        ax.text(c0["t"] - 0.14, -0.66, "턱에 힘", va="center", ha="right", fontsize=FS - 2)
+        spans(ax, rr.times, rr.selected, y, t0, t1, lambda v: (BLUE, "white") if v else None, lambda v: names[int(v)])
         bad = [cmd for cmd in rr.commands
                if t0 <= cmd.t <= t1 and any(a <= cmd.t <= b for a, b in hidden.get(cmd.target, ()))]
         if bad:
-            ax.text(c0["t"] + 0.14, -0.66, f"가려진 {names[bad[0].target]}에게 명령", color=RED, va="center")
+            ax.text(c0["t"] + 0.14, y - 0.52, f"가려진 {names[bad[0].target]}에게 명령", color=RED, va="center", fontsize=FS - 3)
         elif mode == "ours":
-            ax.text(c0["t"] + 0.14, -0.66, "선택 취소, 명령 없음", color=BLUE, va="center")
-        ax.text(t0, 1.72, title, color=color, va="center", ha="left", fontsize=FS + 2)
-    fig.subplots_adjust(left=0.2, right=0.99, top=0.97, bottom=0.03, hspace=0.12)
+            ax.text(c0["t"] + 0.14, y - 0.52, "선택 취소, 명령 없음", color=BLUE, va="center", fontsize=FS - 3)
+    labels = ax.get_yticklabels()
+    labels[1].set_color(RED)
+    labels[2].set_color(BLUE)
+    fig.subplots_adjust(left=0.2, right=0.99, top=0.99, bottom=0.01)
     save(fig, "proof_timeline.png")
 
 
@@ -182,26 +189,28 @@ def switch_timeline(plt):
     times, sel, mode = np.array(res["times"]), np.array(res["selected"]), np.array(res["mode"])
     names = {P.PEERS[0]: "A", P.PEERS[1]: "B", P.PEERS[2]: "C"}
 
-    fig, ax = plt.subplots(figsize=(8.8, 3.89))
+    fig, ax = plt.subplots(figsize=(9.12, 2.9))
     lanes(ax, t0, t1, [(2, "바라본 사람"), (1, "선택된 사람"), (0, "화면")])
+    ax.tick_params(labelsize=FS - 2)
     looked_at(ax, P, ev, 2, t0, t1, names)
     spans(ax, times, sel, 1, t0, t1, lambda v: (BLUE, "white") if v else None, lambda v: names[int(v)])
-    spans(ax, times, mode, 0, t0, t1, lambda v: (INK, "white") if v else (LINE, INK),
+    spans(ax, times, mode, 0, t0, t1, lambda v: (INK, "white") if v else (GRAY, INK),
           lambda v: "몰입 화면" if v else "바깥 화면", min_label_s=1.6)
     for c in plan:
         if t0 <= c["t"] <= t1:
             for b in M.bursts_of([c]):
                 ax.axvspan(b["t"], b["t"] + b["d"], ymin=0.03, ymax=0.86, color=RED, alpha=0.22, lw=0)
-            ax.text(c["t"] - 0.1, 2.72, "턱 한 번" if c["kind"] == "single" else "턱 두 번", color=RED, ha="left", va="center")
+            ax.text(c["t"] - 0.1, 2.66, "턱 한 번" if c["kind"] == "single" else "턱 두 번", color=RED, ha="left", va="center",
+                    fontsize=FS - 3)
     for t, target in res["commands"]:
         if t0 <= t <= t1:
-            ax.plot(t, 1.44, marker="v", color=BLUE, ms=15, clip_on=False)
-            ax.text(t + 0.3, 1.5, f"{names[target]}에게 명령", color=BLUE, va="center")
+            ax.plot(t, 1.44, marker="v", color=BLUE, ms=13, clip_on=False)
+            ax.text(t + 0.3, 1.5, f"{names[target]}에게 명령", color=BLUE, va="center", fontsize=FS - 3)
     for t in res["switches"]:
         if t0 <= t <= t1:
-            ax.plot(t, 0.44, marker="v", color=INK, ms=15, clip_on=False)
-            ax.text(t + 0.3, 0.5, "화면 전환", color=INK, va="center")
-    fig.subplots_adjust(left=0.2, right=0.99, top=0.98, bottom=0.03)
+            ax.plot(t, 0.44, marker="v", color=INK, ms=13, clip_on=False)
+            ax.text(t + 0.3, 0.5, "화면 전환", color=INK, va="center", fontsize=FS - 3)
+    fig.subplots_adjust(left=0.2, right=0.99, top=0.99, bottom=0.01)
     save(fig, "switch_timeline.png")
 
 
@@ -231,30 +240,32 @@ def motion_trace(plt):
             picked = (d, t, found, want)
             break
     d, t, found, want = picked
-    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.64))
-    for ax, key, title, axis, color in zip(axes, ("nod", "shake"), ("끄덕이기", "가로젓기"), (0, 2), (BLUE, INK)):
-        s0, dur = want[key]
-        a, b = s0 - 1.0, s0 + min(dur, 7.0) + 1.0
-        m = (t >= a) & (t <= b)
-        rate = np.degrees(d["gyro"][m, axis])
-        top = float(np.ceil(np.abs(rate).max() / 50.0) * 50.0)
-        ax.axhline(0, color=LINE, lw=1.5)
-        ax.plot(t[m] - a, rate, color=color, lw=3)
-        ax.axvspan(s0 - a, min(s0 + dur, b) - a, color=TINT, lw=0, zorder=0)
-        for g in found:
-            if g.kind == key and a <= g.t_start <= b:
-                ax.plot([g.t_start - a, g.t_end - a], [1.18 * top, 1.18 * top], color=BLUE, lw=9, solid_capstyle="round")
-                ax.text((g.t_start + g.t_end) / 2 - a, 1.27 * top, "인식", ha="center", va="bottom", color=BLUE, fontsize=FS - 2)
-        ax.set(xlim=(0, b - a), ylim=(-1.15 * top, 1.6 * top), yticks=[-top, 0, top])
-        ax.set_yticklabels([f"{int(-top)}", "0", f"{int(top)}"])
-        ax.set_xticks(np.arange(0, b - a + 0.01, 4))
-        ax.set_xticklabels([f"{int(v)}초" for v in np.arange(0, b - a + 0.01, 4)])
-        ax.set_title(f"지시: {title}", loc="left", fontsize=FS + 1, color=INK, pad=14, fontweight="bold")
-        ax.spines["left"].set_visible(False)
-        ax.grid(axis="y", color=LINE, lw=1.2)
-        ax.set_axisbelow(True)
-    axes[0].set_ylabel("회전 속도 (도/초)", labelpad=10)
-    fig.subplots_adjust(left=0.15, right=0.99, top=0.84, bottom=0.16, wspace=0.3)
+    # 좁은 카드에 맞춰 끄덕임 구간 하나만 그린다(가로젓기 구간은 결과 문서에 있다)
+    s0, dur = want["nod"]
+    a, b = s0 - 1.0, s0 + min(dur, 7.0) + 1.0
+    m = (t >= a) & (t <= b)
+    rate = np.degrees(d["gyro"][m, 0])
+    top = float(np.ceil(np.abs(rate).max() / 50.0) * 50.0)
+    fig, ax = plt.subplots(figsize=(5.6, 2.9))
+    ax.axhline(0, color=GRID, lw=1.5)
+    ax.plot(t[m] - a, rate, color=BLUE, lw=3)
+    for g in found:
+        if g.kind == "nod" and a <= g.t_start <= b:
+            ax.plot([g.t_start - a, g.t_end - a], [1.2 * top, 1.2 * top], color=BLUE, lw=9, solid_capstyle="round")
+            ax.text((g.t_start + g.t_end) / 2 - a, 1.3 * top, "인식", ha="center", va="bottom", color=BLUE, fontsize=FS - 3)
+    ax.set(xlim=(0, b - a), ylim=(-1.15 * top, 1.8 * top), yticks=[-top, 0, top])
+    ax.set_yticklabels([f"{int(-top)}", "0", f"{int(top)}"])
+    xt = np.arange(0, b - a + 0.01, 2)
+    ax.set_xticks(xt)
+    ax.set_xticklabels([f"{int(v)}초" for v in xt])
+    ax.tick_params(labelsize=FS - 2)
+    ax.set_title("실제 에어팟 기록 · 끄덕이라는 지시", loc="left", fontsize=FS - 2, color=SUB, pad=8, fontweight="bold")
+    ax.set_ylabel("회전 속도 (도/초)", labelpad=6, fontsize=FS - 3)
+    ax.spines["left"].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    ax.grid(axis="y", color=GRID, lw=1.2)
+    ax.set_axisbelow(True)
+    fig.subplots_adjust(left=0.21, right=0.98, top=0.86, bottom=0.17)
     save(fig, "motion_trace.png")
 
 
@@ -292,8 +303,8 @@ def wave_pill(ax, x, y, cycles, color, w=1.5, h=0.56):
 def badge(ax, x, y, n):
     from matplotlib.patches import Circle
 
-    ax.add_patch(Circle((x, y), 0.31, fc=BLUE, ec="none", zorder=6))
-    ax.text(x, y - 0.01, str(n), ha="center", va="center", color="white", fontsize=FS + 3, zorder=7)
+    ax.add_patch(Circle((x, y), 0.4, fc=BLUE, ec="none", zorder=6))
+    ax.text(x, y - 0.01, str(n), ha="center", va="center", color="white", fontsize=FS + 9, zorder=7)
 
 
 def canvas(plt, w, h):
@@ -308,6 +319,7 @@ def canvas(plt, w, h):
 def how_scene(plt):
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
+    lab = FS + 11   # 슬라이드에서 폭 1000px(60%)로 줄여 보이므로 글자를 키워 둔다(화면에서 약 25px)
     fig, ax = canvas(plt, 16.64, 4.5)
     me_y = person(ax, 1.75, -0.25, 1.35, body=BLUEBG, tag="나", tag_color=BLUE)
     xs = (9.9, 12.5, 15.1)
@@ -324,38 +336,18 @@ def how_scene(plt):
     ax.plot(wx, 1.575 + 0.25 * np.sin(2 * np.pi * 2 * 2.2 * (wx - wx[0]) / (wx[-1] - wx[0])), color=BLUE, lw=4, zorder=3,
             solid_capstyle="round")
     badge(ax, 3.55, 2.05, 2)
-    ax.text(7.65, 1.575, "뇌파", ha="left", va="center", color=SUB, fontsize=FS + 3)
+    ax.text(7.4, 2.42, "뇌파", ha="right", va="center", color=SUB, fontsize=lab)
     # 3. 턱에 힘 -> 명령
     bx = np.linspace(4.0, 5.2, 120)
     rng = np.random.default_rng(3)
     burst = 0.13 * rng.standard_normal(bx.size) * np.hanning(bx.size)
     ax.plot(bx, 0.52 + burst, color=RED, lw=3, zorder=3)
     badge(ax, 3.55, 0.52, 3)
-    ax.text(5.35, 0.52, "턱에 힘", ha="left", va="center", color=RED, fontsize=FS + 3)
+    ax.text(5.35, 0.52, "턱에 힘", ha="left", va="center", color=RED, fontsize=lab)
     ax.add_patch(FancyArrowPatch((7.25, 0.52), (xs[0] - 0.98, 0.52), arrowstyle="-|>", mutation_scale=34, lw=4.5, color=BLUE,
                                  zorder=3, shrinkA=0, shrinkB=0))
-    ax.text((7.25 + xs[0] - 0.98) / 2, 0.92, "명령", ha="center", va="center", color=BLUE, fontsize=FS + 3)
+    ax.text((7.25 + xs[0] - 0.98) / 2, 0.98, "명령", ha="center", va="center", color=BLUE, fontsize=lab)
     save(fig, "how_scene.png")
-
-
-def problem_scene(plt):
-    from matplotlib.patches import Circle, FancyBboxPatch
-
-    fig, ax = canvas(plt, 7.8, 5.6)
-    me_y = person(ax, 1.75, -0.4, 1.45, body=BLUEBG, tag=None)
-    # 두 손이 도구를 들고 있다
-    ax.add_patch(FancyBboxPatch((0.55, 0.55), 2.4, 0.5, boxstyle="round,pad=0,rounding_size=0.16", fc=SUB, ec="none", zorder=5))
-    for hx in (0.72, 2.78):
-        ax.add_patch(Circle((hx, 0.8), 0.3, fc=SKIN, ec="white", lw=3, zorder=6))
-    others = ((4.55, 2.9, 0.78), (6.55, 2.45, 0.86), (5.55, -0.2, 1.0))
-    for x, y, sc in others:
-        cy = person(ax, x, y, sc, body=LINE)
-        tx, ty = x - 0.62 * sc, cy
-        ax.plot([2.62, tx], [me_y + 0.1, ty], color=SOFT, lw=3, ls=(0, (2.2, 2.2)), zorder=1)
-    for qx, qy in ((3.45, 3.05), (4.55, 1.95), (3.85, 1.2)):
-        ax.add_patch(Circle((qx, qy), 0.3, fc="white", ec=BLUE, lw=3, zorder=6))
-        ax.text(qx, qy - 0.02, "?", ha="center", va="center", color=BLUE, fontsize=FS + 4, zorder=7)
-    save(fig, "problem_scene.png")
 
 
 def core_hidden(plt):
@@ -410,7 +402,7 @@ def core_dose(plt):
 
 
 FIGURES = {"accuracy": accuracy, "proof_timeline": proof_timeline, "switch_timeline": switch_timeline,
-           "motion_trace": motion_trace, "how_scene": how_scene, "problem_scene": problem_scene,
+           "motion_trace": motion_trace, "how_scene": how_scene,
            "core_hidden": core_hidden, "core_freeze": core_freeze, "core_dose": core_dose}
 
 

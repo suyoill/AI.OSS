@@ -106,8 +106,6 @@ table { font-size: 30px; color: var(--ink); width: 100%; }
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
 
 /* 그림과 그래프 */
-.shot { border-radius: 40px; }
-.shotcap { font-size: 24px; color: var(--ondarksub); }
 .figcard {
   background: var(--tint);
   border-radius: 32px;
@@ -149,3 +147,23 @@ section.tint .chips p { background: var(--tint); }
 .s-ok { color: var(--blue); }
 .s-part { color: var(--red); }
 .s-next { color: var(--sub); }
+
+/* 결과 카드: 큰 숫자와 그 근거 그래프를 한 카드에 둔다. 글 묶음은 위, 그래프는 아래에 붙는다 */
+.rescard {
+  background: var(--tint);
+  border-radius: 32px;
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+}
+section.tint .rescard { background: var(--card); }
+.rhead { display: flex; flex-direction: column; gap: 8px; }
+.rescard .k { font-size: 28px; font-weight: 700; color: var(--blue); }
+.rescard .num { font-size: 88px; letter-spacing: -2px; }
+.side { display: flex; flex-direction: column; gap: 2px; padding-bottom: 6px; }
+.mute { color: var(--mute); }
+.figcard .t { font-size: 36px; font-weight: 700; line-height: 1.32; letter-spacing: -0.5px; align-self: flex-start; }
+.card.mini.fill { flex: 1; justify-content: center; }
