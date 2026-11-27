@@ -82,6 +82,28 @@ def test_gap_in_the_recording_resets_the_detector():
     assert detect_gestures(t2, g[keep]) == []
 
 
+def test_short_dropouts_are_bridged_like_real_airpods():
+    # 실제 에어팟 기록처럼 표본이 0.1~0.3초씩 빠져도 끄덕임과 가로젓기를 잡는다
+    t, g = moves([(PITCH, 1.0, 0.3, 1.5), (PITCH, 1.3, 0.3, -1.5),
+                  (YAW, 3.0, 0.3, 2.0), (YAW, 3.3, 0.3, -2.0), (YAW, 3.6, 0.3, 2.0)])
+    keep = np.ones(t.size, dtype=bool)
+    for a, b in ((1.12, 1.24), (1.42, 1.52), (3.2, 3.42)):
+        keep &= ~((t > a) & (t < b))
+    assert kinds(detect_gestures(t[keep], g[keep])) == ["nod", "shake"]
+
+
+def test_headtrack_recorder_csv_is_read(tmp_path):
+    p = tmp_path / "airpods.csv"
+    rows = ["arrival_ns,timestamp_ns,qx,qy,qz,qw,rot_x,rot_y,rot_z,grav_x,grav_y,grav_z,acc_x,acc_y,acc_z,sensor_location"]
+    for i in range(20):
+        ts = 17036659130958 + i * 20_000_000
+        rows.append(f"{ts + 43_000_000},{ts},0,0,0,1,0.5,-0.4,0.3,0,0,-1,0.01,0.02,0.03,1")
+    p.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    d = read_airpods_csv(p)
+    assert d["gyro"][0].tolist() == [0.5, -0.4, 0.3] and math.isclose(d["t"][1], 0.02, rel_tol=1e-9)
+    assert math.isclose(d["arrival"][0], 0.043, rel_tol=1e-6) and d["gravity"][0].tolist() == [0, 0, -1]
+
+
 def test_small_noise_does_not_trigger():
     rng = np.random.default_rng(0)
     t = np.arange(0, 30, 1 / FS)

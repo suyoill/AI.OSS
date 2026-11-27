@@ -4,6 +4,9 @@
 - 끄덕임: 선택을 확정하거나, 받은 요청을 수락한다.
 - 가로젓기: 선택을 취소하거나, 받은 요청을 거절한다.
 
+실제 에어팟 기록에는 표본이 자주 빠진다(공개 기록 12회에서 평균 4.7%, 많게는 12%. 0.1초 넘게 끊긴 곳이 1분에 14번쯤이고
+그 가운데 97%는 0.4초 이하). 그래서 0.4초까지 빠진 구간은 건너뛰고 이어서 본다.
+
 학습이 필요 없는 규칙 방식이다. 각속도(자이로)에서 한 축이 뚜렷하게 움직인 구간을 '한 번의 움직임'으로 보고,
 같은 축에서 방향이 번갈아 바뀌는 움직임이 짧은 간격으로 이어지면 고개 동작으로 본다.
 한 번 돌아보고 마는 동작(움직임 하나)이나, 돌아봤다가 한참 뒤에 돌아오는 동작(간격이 김)은 고개 동작이 아니다.
@@ -61,7 +64,8 @@ class HeadGestureDetector:
     max_duration_s: float = 3.0
     min_moves: dict = field(default_factory=lambda: {"nod": 2, "shake": 3, "tilt": 2})
     smooth_s: float = 0.04
-    max_dt_s: float = 0.1            # 표본 사이가 이보다 벌어지면 기록이 끊긴 것으로 보고 처음부터 다시 본다
+    max_dt_s: float = 0.4            # 표본 사이가 이보다 벌어지면 기록이 끊긴 것으로 보고 처음부터 다시 본다
+    bridge_dt_s: float = 0.1         # 그보다 짧게 빠진 구간은 건너뛴다. 각도는 이 시간까지만 더한다
     _last_t: float | None = field(default=None, init=False)
     _w: list = field(default_factory=lambda: [0.0, 0.0, 0.0], init=False)
     _move: _Move | None = field(default=None, init=False)
@@ -102,7 +106,8 @@ class HeadGestureDetector:
             same = active and axis == self._move.axis and sign == self._move.sign
             if same:
                 self._move.t1 = t
-                self._move.angle += mag[axis] * dt
+                # 무선 이어폰은 표본이 0.1초 넘게 빠질 때가 있다. 빠진 구간의 각도는 조심스럽게 조금만 더한다
+                self._move.angle += mag[axis] * min(dt, self.bridge_dt_s)
                 if t - self._move.t0 > self.max_move_s:  # 너무 긴 움직임: 처음부터 다시
                     events += self._finish(t, "slow")
                     self._move, self._blocked = None, True
@@ -230,11 +235,16 @@ AIRPODS_CSV_HEADER = ("Timestamp,QuaternionX,QuaternionY,QuaternionZ,QuaternionW
 
 
 def read_airpods_csv(path) -> dict:
-    """AirPodsPro-Motion-Sampler(MIT)가 내보낸 CSV를 읽는다.
+    """에어팟 동작 기록 CSV를 읽는다. 애플 CMHeadphoneMotionManager의 값을 적은 두 가지 형식을 알아본다.
 
-    그 앱은 애플 CMHeadphoneMotionManager의 값을 그대로 적는다. Timestamp는 기록한 순간의 시각(초)이라
-    간격이 고르지 않을 수 있다. 결과: t(첫 표본 기준 초), gyro(pitch, roll, yaw 각속도 rad/s),
-    attitude(pitch, roll, yaw rad), accel(중력을 뺀 가속도, g), gravity(g).
+    1) AirPodsPro-Motion-Sampler(MIT)의 형식: Timestamp, Quaternion*, Attitude*, GravitationalAcceleration*,
+       Acceleration*, Rotation*. Timestamp는 기록한 순간의 시각(초)이라 간격이 고르지 않다.
+    2) headtrack-desktop(MIT) 기록기의 형식: arrival_ns, timestamp_ns, q*, rot_*, grav_*, acc_*.
+       timestamp_ns는 센서 시각이다.
+
+    결과: t(첫 표본 기준 초), gyro(pitch, roll, yaw 각속도 rad/s), accel(중력을 뺀 가속도, g), gravity(g),
+    그리고 형식에 따라 attitude(pitch, roll, yaw rad) 또는 arrival(도착 시각, 초).
+    에어팟의 회전 속도 x, y, z는 차례로 끄덕이는 방향, 기울이는 방향, 가로젓는 방향이다(공개 기록으로 확인).
     """
     with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -244,9 +254,15 @@ def read_airpods_csv(path) -> dict:
     def col(*names):
         return np.array([[float(r[n]) for n in names] for r in rows])
 
+    if "rot_x" in rows[0]:
+        t = col("timestamp_ns")[:, 0] / 1e9
+        return {"t": t - t[0], "gyro": col("rot_x", "rot_y", "rot_z"), "accel": col("acc_x", "acc_y", "acc_z"),
+                "gravity": col("grav_x", "grav_y", "grav_z"), "arrival": col("arrival_ns")[:, 0] / 1e9 - t[0],
+                "t0": float(t[0])}
     t = col("Timestamp")[:, 0]
     return {"t": t - t[0],
             "gyro": col("RotationX", "RotationY", "RotationZ"),
             "attitude": col("AttitudePitch", "AttitudeRoll", "AttitudeYaw"),
             "accel": col("AccelerationX", "AccelerationY", "AccelerationZ"),
-            "gravity": col("GravitationalAccelerationX", "GravitationalAccelerationY", "GravitationalAccelerationZ")}
+            "gravity": col("GravitationalAccelerationX", "GravitationalAccelerationY", "GravitationalAccelerationZ"),
+            "t0": float(t[0])}
