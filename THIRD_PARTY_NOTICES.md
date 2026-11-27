@@ -27,4 +27,5 @@ GPL 계열 코드(예: MetaBCI)는 참고만 하고 섞지 않는다.
 - Kalunga2016 SSVEP 데이터셋: Kalunga, E. K., Chevallier, S., Barthélemy, Q., et al. (2016). Online SSVEP-based BCI using Riemannian geometry. Neurocomputing 191, 55-68. https://doi.org/10.1016/j.neucom.2016.01.007
   - 데이터: https://zenodo.org/records/2392979 (CC-BY-4.0)
   - 데이터 파일은 이 저장소에 넣지 않는다. `scripts/download_kalunga2016.py`로 각자 받는다.
-  - `docs/results`의 kalunga 그림·표는 이 데이터로 계산한 결과이며, 그림마다 출처를 적었다.
+  - `docs/results`의 kalunga·person 그림과 표는 이 데이터로 계산한 결과이며, 그림마다 출처를 적었다.
+  - 이 데이터의 파일은 진폭 단위가 맞지 않아(수 mV로 읽힘) 크기는 상대값으로만 썼다.

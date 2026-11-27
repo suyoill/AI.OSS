@@ -8,6 +8,9 @@
 | BrainFlow (MIT) | 입문 이슈 #619 채널 재참조 기능 | 검토 중 | https://github.com/brainflow-dev/brainflow/issues/619 |
 | LSL4Unity (MIT) | Android·Quest 빌드 문제(#50, #61, #70) 재현과 수정 또는 빌드 안내 문서 | 준비 중: Quest 빌드 단계에서 재현 | https://github.com/labstreaminglayer/LSL4Unity/issues |
 
+우리 저장소의 사람 선택 모듈(`tracking`, `selector`, `confirm`)은 특정 보드에 묶이지 않게 만들었다.
+BrainFlow로 받은 뇌파에도 그대로 붙일 수 있어, 보드 지원 PR과 함께 예제로 낼 수 있다.
+
 ## 왜 아직 내지 않았나
 
 실제 보드와 Quest 빌드로 재현하지 않은 상태에서 PR을 내면 메인테이너가 검증할 수 없다.

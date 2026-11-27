@@ -1,30 +1,42 @@
-# eegxr: XR 헤드셋용 오픈소스 뇌파 수집·SSVEP 입력 툴킷
+# eegxr: 뇌파로 사람을 선택하는 XR 협동 입력 오픈소스 툴킷
 
 [![tests](https://github.com/suyoill/AI.OSS/actions/workflows/tests.yml/badge.svg)](https://github.com/suyoill/AI.OSS/actions/workflows/tests.yml)
 
-대전대학교 2026 AI·OSS 프로젝트 동아리 활동 저장소. 활동분야: OSS 활용 · OSS 기여 · 융합·창업 연계
+대전대학교 2026 AI·OSS 프로젝트 동아리 · 팀 수요일 · 활동분야: AI 활용 · OSS 활용 · OSS 기여 · 융합·창업 연계
 
-저가 뇌파 보드(TI ADS1299 + ESP32-S3)와 XR 기기를 잇는 **수집 → 정리 → 기록 → 판별** 파이프라인을 오픈소스로 만들고,
-**실제 공개 뇌파 12명 데이터**로 검증한다. 보드가 나오기 전에는 같은 패킷을 내는 에뮬레이터로 개발한다.
+**바라본 사람을 뇌파로 선택하고, 턱에 힘을 주어 확정하면, 그 사람의 XR 기기로 명령이 간다.**
+이 저장소는 그 방법의 구현과 검증 결과, 그리고 이를 받치는 뇌파 수집·판별 툴킷을 담는다.
+보드와 헤드셋이 나오기 전이라, 보드는 같은 패킷을 내는 에뮬레이터로, 뇌파는 **실제 공개 뇌파 12명 데이터**로 검증했다.
 
 ## 한눈에 보기
 
-```
-[보드 ADS1299+ESP32-S3]           [노트북]
-   또는 보드 에뮬레이터  --UDP-->  수신기(중복·역순 정리, 결측 NaN·집계) --> LSL 기록
-                                          |
-                                          +--> SSVEP 판별(CCA·FBCCA) --> 선택 규칙 --> XR 앱
+```mermaid
+flowchart LR
+    A[상대 위치 갱신] --> B[사람마다 다른<br>자극 주파수]
+    B --> C[뇌파 판별<br>지금 보이는 사람만 후보]
+    C --> D[선택 상태]
+    D --> E[턱 힘주기 시작<br>판별 결과 고정]
+    E --> F[확정<br>그 사람의 기기로 명령]
+    A -. 0.5초 넘게 끊김 .-> G[후보 제외<br>선택 취소]
 ```
 
-| 모듈 | 하는 일 | 시험 |
-|---|---|---|
-| `packet` | 26바이트 헤더 + 24비트 샘플 패킷 만들기·읽기 | 길이·경계값·오류 패킷 |
-| `emulator` | 보드와 같은 패킷 생성, 손실·중복·역순 일부러 넣기 | 수신기 시험에 사용 |
-| `receiver` | 샘플 번호로 순서 맞춤, 중복 제거, 결측을 NaN으로 남기고 셈 | 넣은 결측 = 찾은 결측 |
-| `lsl_out` | Lab Streaming Layer로 내보내기 | 같은 PC 안에서 주고받기 |
-| `synth` | 시험용 SSVEP 합성 뇌파 | - |
-| `ssvep` | CCA, FBCCA, 선택 규칙(최고 점수 하한 + 1·2위 차이 + 연속 일치) | 알려진 사인파 판별 |
-| `itr` | 정보 전송률(Wolpaw) | 손 계산 값과 비교 |
+```
+[보드 ADS1299+ESP32-S3]           [노트북·헤드셋]
+   또는 보드 에뮬레이터  --UDP-->  수신기(중복·역순 정리, 결측 표시) --> LSL 기록
+                                          |
+                                          +--> 연속 FBCCA 판별 --> 사람 선택 상태 기계 --> 명령
+```
+
+## 핵심 기술
+
+사람은 메뉴와 달리 움직이고 가려진다. 그때 생기는 문제를 다음 장치로 푼다. 자세한 설명: [docs/technology.md](docs/technology.md)
+
+| 문제 | 장치 |
+|---|---|
+| 가려진 사람이 선택된다 | 위치가 0.5초 넘게 끊기면 표시자·판별 후보·선택에서 함께 뺀다. 다시 나타나면 그 뒤의 뇌파만 쓴다 |
+| 확정 동작(턱 힘주기)의 근전도가 판별을 흔든다 | 선택과 확정을 나누고, 힘이 들어가는 순간부터 판별 결과를 고정한다. 센서는 뇌파 전극 그대로 |
+| 사람이 늘면 깜빡임도 는다 | 정현파 변조, 변조 깊이와 총량(면적 × 깊이) 상한, 깜빡임 없는 대체 선택 방식 |
+| 두 사람이 서로를 고른다 | 확정 시각을 같은 시계로 맞춰 2초 안이면 공동 명령 |
 
 ## 결과 요약
 
@@ -32,11 +44,39 @@
 
 | 확인한 것 | 결과 |
 |---|---|
-| 실제 뇌파, 자극 3종 판별 (12명 평균) | FBCCA **2초 85.3%**, **4초 92.2%** (CCA 2초 69.4%) |
-| 실제 뇌파, 휴식 포함 4종 (보정 회차와 평가 회차 분리) | 4초 창: 정확도 80.6%, **휴식 중 오선택 8.7%** (아직 0이 아님) |
-| 무선 손실 흉내 (0~5%) | 넣은 결측 수 = 찾은 결측 수 (4가지 조건 모두 일치) |
-| 같은 PC 안 패킷 지연 | 중앙값 0.44ms, p95 0.75ms |
-| 시험 | 33개 통과 (GitHub Actions에서 Python 3.11·3.12로 자동 실행) |
+| 실제 뇌파, 자극 3종 판별 (12명 평균) | FBCCA **2초 85.3%**, 4초 92.2% (CCA 2초 69.4%) |
+| 가려진 사람에게 전달된 명령 (145번) | 기준 방식 100건(69.0%) → 본 방법 **0건** |
+| 바라보며 턱으로 확정 (286번) | 맞는 사람에게 **80.8%**, 다른 사람에게 7.3%, 전달 안 됨 11.9% |
+| 휴식 17.9분 동안 잘못 나간 명령 | **0건** |
+| 확정 순간의 창으로 새로 판별하면 | 전달률 1.0% (결과를 붙잡아 두면 80.8%) |
+| 깜빡임 총량 상한 (무작위 장면 1만 개) | 상한 초과 10.6% → 0% |
+| 무선 손실 흉내 (0~5%) | 넣은 결측 수 = 찾은 결측 수 (4조건 모두) |
+| 시험 | 87개 통과 (GitHub Actions, Python 3.11·3.12) |
+
+뇌파와 시선 전환은 실제 기록이고, 가림과 턱 힘주기는 가정(장면 대본, 합성 근전도)이다.
+남은 문제도 그대로 적었다. 턱 힘주기를 넣지 않은 141.6분 재생에서 근육 잡음 때문에 의도하지 않은 명령이 5건 나갔고, 12명 중 한 명은 전달률이 8%였다.
+
+![한 장면](docs/results/person_timeline.png)
+
+## 모듈
+
+| 모듈 | 하는 일 |
+|---|---|
+| `tracking` | 상대 사용자 표, 자극 주파수 배정·보존, 추적 끊김 처리, 머리 방향 대체 선택 |
+| `selector` | 사람 선택 상태 기계(후보 한정, 선택 상태, 판별 고정, 명령), 상호 선택 |
+| `confirm` | 뇌파 전극의 30~90Hz로 턱 힘주기 검출(두 임계값, 지속 시간, 좌우) |
+| `streaming` | 연속 뇌파용 FBCCA. 후보 주파수만 계산, 결측 구간 표시 |
+| `stimulus` | 정현파 자극, 변조 깊이·자극량 상한, 늦은 프레임 기록, 묶음 표시자 |
+| `clock` | 측정 회로 시계를 처리부 시계로 변환(t_p = a × t_m + b) |
+| `quality` | 전극 접촉 품질(이탈 신호, 전원 잡음, 진폭)과 판별 보류 |
+| `replay` | 장면 대본과 뇌파를 같은 시간축으로 재생 |
+| `packet` | 26바이트 헤더 + 24비트 샘플 UDP 패킷 |
+| `emulator` | 보드와 같은 패킷 생성, 손실·중복·역순 일부러 넣기 |
+| `receiver` | 순서 맞춤, 중복 제거, 결측을 NaN으로 남기고 셈 |
+| `lsl_out` | Lab Streaming Layer로 내보내기 |
+| `ssvep` | CCA, FBCCA, 선택 규칙 |
+| `synth` | 시험용 합성 뇌파, 합성 근전도 |
+| `itr` | 정보 전송률(Wolpaw) |
 
 ## 빠른 시작
 
@@ -44,17 +84,29 @@
 python -m venv .venv
 .venv/Scripts/activate          # 맥·리눅스: source .venv/bin/activate
 pip install -e ".[dev,lsl,analysis]"
-pytest -q                        # 시험
-python scripts/run_simulations.py            # 시뮬레이션 3종 (약 1~2분)
+pytest -q                                    # 시험 87개
 python scripts/download_kalunga2016.py       # 공개 뇌파 110MB 받기
-python scripts/run_kalunga2016.py            # 실제 뇌파 평가
+python scripts/run_kalunga2016.py            # 판별기 평가
+python scripts/run_person_selection.py       # 사람 선택 재생 실험 (약 12분)
+python scripts/run_logic_sims.py             # 깜빡임 총량, 상호 선택
+python scripts/run_simulations.py            # 합성 신호 시뮬레이션
 ```
 
 ```python
-from eegxr.ssvep import FBCCAClassifier, SelectionRule
-clf = FBCCAClassifier(freqs=(9.0, 10.0, 11.25, 90/7), fs=250.0)
-rule = SelectionRule(min_score=1.0, margin=0.1, n_consecutive=2)
-choice = rule.update(clf.scores(eeg_window))   # eeg_window: (채널, 샘플) µV
+from eegxr.tracking import TargetTable
+from eegxr.selector import PersonSelector, SelectorConfig
+from eegxr.confirm import ClenchDetector
+
+table = TargetTable(freqs=(13.0, 17.0, 21.0), stale_s=0.5)
+selector = PersonSelector(device_id=100, table=table, config=SelectorConfig(min_score=0.45, margin=0.1))
+detector = ClenchDetector()
+
+table.update_position(201, t)                      # 카메라가 상대(장치 201)를 찾을 때마다
+selector.tick(t)                                   # 추적이 끊긴 사람은 후보에서 빠지고 선택이 취소된다
+freqs = [f for f, _ in selector.eligible(t)]       # 지금 판별에 쓸 주파수
+selector.on_scores(t, freqs, scorer.scores(freqs)) # scorer: eegxr.streaming.StreamScorer
+for event in detector.update(t, emg_left, emg_right):
+    command = selector.on_clench(*event)           # 확정이면 Command(보낸 장치, 받을 장치)
 ```
 
 ## 폴더
@@ -62,8 +114,8 @@ choice = rule.update(clf.scores(eeg_window))   # eeg_window: (채널, 샘플) µ
 ```
 src/eegxr/        툴킷
 tests/            시험(pytest)
-scripts/          시뮬레이션, 공개 데이터 받기·평가
-docs/             패킷 형식, 결과, 활동 기록, 동아리 소개 초안
+scripts/          공개 데이터 받기, 평가, 재생 실험, 시뮬레이션
+docs/             기술 설명, 결과, 결과보고서, 패킷 형식, 활동 기록, 발표 대본
 config/           시험용 LSL 설정(이 PC 안에서만 찾기)
 ```
 
@@ -72,12 +124,11 @@ config/           시험용 LSL 설정(이 PC 안에서만 찾기)
 | 항목 | 상태 |
 |---|---|
 | 수집·정리·LSL·판별 소프트웨어 | 완료, 시험 통과 |
-| 실제 공개 뇌파 검증 | 완료 (휴식 오선택은 남은 과제) |
+| 사람 선택 기술(추적 끊김, 판별 고정, 턱 확정, 상호 선택, 자극량 상한) | 구현, 실제 뇌파 재생으로 검증 |
+| 실제 공개 뇌파 검증 | 완료 (2초 85.3%) |
 | ADS1299 + ESP32-S3 보드·펌웨어 | 다음 단계 (패킷 규격과 에뮬레이터는 준비됨) |
-| Unity·Quest 화면 자극과 실시간 데모 | 다음 단계 |
+| Unity·Quest 화면 표시자와 2인 데모 | 다음 단계 |
 | 업스트림 기여 (BrainFlow, LSL4Unity) | 초안 준비, 재현 뒤 제출 → [CONTRIBUTIONS.md](CONTRIBUTIONS.md) |
-
-이 툴킷을 바탕으로 한 응용 기술은 특허 출원을 준비 중이다. 출원 전까지 해당 응용은 이 저장소에 넣지 않는다.
 
 ## 안전
 
@@ -86,10 +137,12 @@ config/           시험용 LSL 설정(이 PC 안에서만 찾기)
 
 ## 기록과 협업
 
-- 할 일은 Issue로 나누고, 변경은 브랜치 → Pull Request → 자동 시험 통과 뒤 병합한다.
+- 결과보고서: [docs/final-report.md](docs/final-report.md) · 발표 대본: [docs/presentation/script.md](docs/presentation/script.md)
 - 활동 기록: [docs/activity-log.md](docs/activity-log.md) · AI 사용과 검증: [AI_USAGE.md](AI_USAGE.md)
 - 사용한 오픈소스·데이터와 라이선스: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- 변경은 기능 단위로 나누어 올리고, GitHub Actions가 시험을 자동으로 돌린다. AI가 만든 변경은 커밋에 표시한다.
 
-## 라이선스
+## 특허와 라이선스
 
-MIT. 공개 데이터(Kalunga2016)는 CC-BY-4.0이며 이 저장소에 넣지 않는다.
+- 사람 선택 방법은 특허 출원을 준비 중이다(2026-11-27 기준, 아직 출원 전).
+- 코드는 MIT. 공개 데이터(Kalunga2016)는 CC-BY-4.0이며 이 저장소에 넣지 않는다.
