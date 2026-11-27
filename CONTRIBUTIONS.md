@@ -7,8 +7,7 @@
 | BrainFlow (MIT) | ADS1299 + ESP32-S3 무선 보드 지원 추가(보드 클래스, CI용 에뮬레이터, 문서) | 준비 중: 보드가 나온 뒤 실측 데이터로 확인하고 제출 | - |
 | BrainFlow (MIT) | 입문 이슈 #619 채널 재참조 기능 | 검토 중 | https://github.com/brainflow-dev/brainflow/issues/619 |
 | LSL4Unity (MIT) | Android·Quest 빌드 문제(#50, #61, #70) 재현과 수정 또는 빌드 안내 문서 | 준비 중: Quest 빌드 단계에서 재현 | https://github.com/labstreaminglayer/LSL4Unity/issues |
-
-| AirPodsPro-Motion-Sampler (MIT) | CSV에 센서 시각(`CMDeviceMotion.timestamp`) 열을 더하자는 제안 | 초안 준비: 실제 에어팟 기록으로 시각 간격을 확인한 뒤 제출 | https://github.com/tukuyo/AirPodsPro-Motion-Sampler |
+| AirPodsPro-Motion-Sampler (MIT) | CSV에 센서 시각(`CMDeviceMotion.timestamp`) 열을 더하자는 제안 | 초안 완성: 근거를 공개된 실제 에어팟 기록으로 확인함. 올리는 것은 계정 주인의 승인 뒤 | https://github.com/tukuyo/AirPodsPro-Motion-Sampler |
 | LibrePods (GPL-3.0) | Linux 쪽에 없는 머리 동작 기능에 우리 인식 규칙을 보태는 방안 | 조사 단계: 에어팟과 Linux·Android 기기가 필요 | https://github.com/librepods-org/librepods |
 
 우리 저장소의 사람 선택 모듈(`tracking`, `selector`, `confirm`)은 특정 보드에 묶이지 않게 만들었다.
@@ -36,15 +35,24 @@ BrainFlow의 "새 보드 추가" 절차에서 요구하는 CI용 에뮬레이터
 > **Title:** Suggestion: also export `CMDeviceMotion.timestamp` in the CSV
 >
 > Thanks for this sampler. The CSV `Timestamp` column is `Date().timeIntervalSince1970` taken when each
-> row is written, so the spacing between rows follows the callback timing rather than the sensor clock.
-> For signal processing on the exported file (e.g. integrating rotation rate or detecting head gestures)
-> the sensor time `motion.timestamp` is more useful. Would you accept a PR that adds a `SensorTimestamp`
-> column at the end, keeping the existing columns unchanged for compatibility?
+> row is written (`CSVWriter.write`), so the spacing between rows follows the callback timing rather
+> than the sensor clock.
 >
-> Context: we read this CSV format in an open-source head-gesture detector (nod / shake) and would like
-> to verify it on real AirPods recordings.
+> How much this matters can be seen in a public set of real AirPods Max 2 recordings that stores both
+> times (headtrack-desktop, 12 sessions, 88 min, CC BY 4.0): samples arrive in bursts (arrival spacing
+> is 0 ms at the 5th percentile and 59 ms at the 95th, while the sensor spacing is 20 ms), arrival lags
+> the sensor time by 11 to 79 ms (5th to 95th percentile), on average 4.7% of samples are missing, and
+> the stream stalls for more than 0.1 s about 14 times a minute (up to 0.86 s). With only the write time, bursts and dropped samples cannot be told apart,
+> and integrating the rotation rate over the exported file gives wrong angles.
+>
+> Would you accept a PR that adds a `SensorTimestamp` column (`motion.timestamp`) at the end, keeping
+> the existing columns unchanged for compatibility? I do not have a device to test the change on, so
+> I can only offer the patch for review.
+>
+> Context: we read this CSV format in an open-source head-gesture detector (nod / shake).
 
-제출 전에 할 일: 실제 에어팟 프로와 아이폰으로 한 번 기록해, 기록 간격이 실제로 고르지 않은지 숫자로 확인한다.
+에어팟이 없어도 낼 수 있는 제안이다. 근거 숫자는 `scripts/run_airpods_real.py`로 다시 만들 수 있다.
+다른 사람의 저장소에 글을 올리는 일이라, 계정 주인이 직접 올리거나 올려도 된다고 한 뒤에 올린다.
 
 ## 진행 방식
 

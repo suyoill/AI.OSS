@@ -52,9 +52,10 @@ flowchart LR
 | 확정 순간의 창으로 새로 판별하면 | 전달률 1.0% (결과를 붙잡아 두면 80.8%) |
 | 이어폰 동작 센서로 고개 동작 인식 (실제 기록 20명) | 끄덕임 **90.7%**, 가로젓기 **99.5%**, 서로 혼동 0건 |
 | 뇌파로 고르고 끄덕여 확정 (281번) | 맞는 사람에게 **75.4%**, 가로저어 취소 99.1% |
+| 실제 에어팟 기록 (공개 데이터, 한 사람) | 빠른 끄덕임 14번 중 13번, 가로젓기 8번 중 7번 인식 |
 | 깜빡임 총량 상한 (무작위 장면 1만 개) | 상한 초과 10.6% → 0% |
 | 무선 손실 흉내 (0~5%) | 넣은 결측 수 = 찾은 결측 수 (4조건 모두) |
-| 시험 | 100개 통과 (GitHub Actions, Python 3.11·3.12) |
+| 시험 | 102개 통과 (GitHub Actions, Python 3.11·3.12) |
 
 뇌파와 시선 전환은 실제 기록이고, 가림과 턱 힘주기는 가정(장면 대본, 합성 근전도)이다. 고개 동작은 실제 이어폰 기록이다.
 남은 문제도 그대로 적었다. 턱 힘주기를 넣지 않은 141.6분 재생에서 근육 잡음 때문에 의도하지 않은 명령이 5건 나갔고, 12명 중 한 명은 전달률이 8%였다.
@@ -88,13 +89,15 @@ flowchart LR
 python -m venv .venv
 .venv/Scripts/activate          # 맥·리눅스: source .venv/bin/activate
 pip install -e ".[dev,lsl,analysis]"
-pytest -q                                    # 시험 100개
+pytest -q                                    # 시험 102개
 python scripts/download_kalunga2016.py       # 공개 뇌파 110MB 받기
 python scripts/run_kalunga2016.py            # 판별기 평가
 python scripts/run_person_selection.py       # 사람 선택 재생 실험 (약 12분)
 python scripts/download_earset.py            # 공개 이어폰 동작 기록 326MB 받기
 python scripts/run_earset_gestures.py        # 고개 동작 인식 평가 (약 10분)
 python scripts/run_nod_confirm.py            # 뇌파로 고르고 끄덕여 확정
+python scripts/download_headtrack.py         # 공개된 실제 에어팟 동작 기록 41MB 받기
+python scripts/run_airpods_real.py           # 실제 에어팟 기록으로 확인
 python scripts/run_logic_sims.py             # 깜빡임 총량, 상호 선택
 python scripts/run_simulations.py            # 합성 신호 시뮬레이션
 ```
@@ -133,7 +136,7 @@ config/           시험용 LSL 설정(이 PC 안에서만 찾기)
 | 수집·정리·LSL·판별 소프트웨어 | 완료, 시험 통과 |
 | 사람 선택 기술(추적 끊김, 판별 고정, 턱 확정, 상호 선택, 자극량 상한) | 구현, 실제 뇌파 재생으로 검증 |
 | 실제 공개 뇌파 검증 | 완료 (2초 85.3%) |
-| 몸동작 입력(고개 끄덕임·가로젓기) | 구현, 실제 이어폰 기록 30명으로 검증. 에어팟 실기기 확인은 다음 단계 |
+| 몸동작 입력(고개 끄덕임·가로젓기) | 구현, 실제 이어폰 기록 30명으로 검증, 공개된 실제 에어팟 기록(한 사람)으로 확인 |
 | ADS1299 + ESP32-S3 보드·펌웨어 | 다음 단계 (패킷 규격과 에뮬레이터는 준비됨) |
 | Unity·Quest 화면 표시자와 2인 데모 | 다음 단계 |
 | 업스트림 기여 (BrainFlow, LSL4Unity) | 초안 준비, 재현 뒤 제출 → [CONTRIBUTIONS.md](CONTRIBUTIONS.md) |
@@ -153,4 +156,4 @@ config/           시험용 LSL 설정(이 PC 안에서만 찾기)
 ## 특허와 라이선스
 
 - 사람 선택 방법은 특허 출원을 준비 중이다(2026-11-27 기준, 아직 출원 전).
-- 코드는 MIT. 공개 데이터(Kalunga2016, EarSet)는 CC-BY-4.0이며 이 저장소에 넣지 않는다.
+- 코드는 MIT. 공개 데이터(Kalunga2016, EarSet, headtrack-desktop 기록)는 CC-BY-4.0이며 이 저장소에 넣지 않는다.
