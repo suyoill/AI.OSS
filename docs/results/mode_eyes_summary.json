@@ -1,0 +1,305 @@
+{
+  "data": "PhysioNet EEG Motor Movement/Imagery Dataset v1.0.0, R01(눈 뜸)·R02(눈 감음), 후두부 8채널",
+  "sampling_rates_hz": [
+    160.0
+  ],
+  "calibration_subjects": "S001-S030",
+  "test_subjects": "S031-S109",
+  "evaluated_on": "눈 뜬 기록의 20초 뒤, 눈 감은 기록의 10초 뒤",
+  "max_false_per_hour_when_choosing": 6.0,
+  "strict_false_per_hour": 2.0,
+  "fixed_threshold": {
+    "window_s": 2.0,
+    "hold_s": 2.0,
+    "threshold": 0.78,
+    "calibration": {
+      "n": 30,
+      "usable": 1.0,
+      "detected_within_3s": 0.1333,
+      "detected_within_5s": 0.2,
+      "detected_within_10s": 0.2333,
+      "detected_at_all": 0.3333,
+      "detected_within_5s_among_usable": 0.2,
+      "time_to_detect_median_s": 4.15,
+      "false_in_eyes_open": 2,
+      "eyes_open_minutes": 20.5,
+      "false_per_hour": 5.86
+    },
+    "test": {
+      "n": 79,
+      "usable": 1.0,
+      "detected_within_3s": 0.0759,
+      "detected_within_5s": 0.1013,
+      "detected_within_10s": 0.1646,
+      "detected_at_all": 0.3418,
+      "detected_within_5s_among_usable": 0.1013,
+      "time_to_detect_median_s": 13.2,
+      "false_in_eyes_open": 3,
+      "eyes_open_minutes": 53.9,
+      "false_per_hour": 3.34
+    },
+    "test_by_hold_s": {
+      "0.5": {
+        "n": 79,
+        "usable": 1.0,
+        "detected_within_3s": 0.2025,
+        "detected_within_5s": 0.2658,
+        "detected_within_10s": 0.2911,
+        "detected_at_all": 0.4557,
+        "detected_within_5s_among_usable": 0.2658,
+        "time_to_detect_median_s": 4.3,
+        "false_in_eyes_open": 16,
+        "eyes_open_minutes": 53.9,
+        "false_per_hour": 17.8
+      },
+      "1.0": {
+        "n": 79,
+        "usable": 1.0,
+        "detected_within_3s": 0.1392,
+        "detected_within_5s": 0.2025,
+        "detected_within_10s": 0.2532,
+        "detected_at_all": 0.4177,
+        "detected_within_5s_among_usable": 0.2025,
+        "time_to_detect_median_s": 5.2,
+        "false_in_eyes_open": 13,
+        "eyes_open_minutes": 53.9,
+        "false_per_hour": 14.46
+      },
+      "2.0": {
+        "n": 79,
+        "usable": 1.0,
+        "detected_within_3s": 0.0759,
+        "detected_within_5s": 0.1013,
+        "detected_within_10s": 0.1646,
+        "detected_at_all": 0.3418,
+        "detected_within_5s_among_usable": 0.1013,
+        "time_to_detect_median_s": 13.2,
+        "false_in_eyes_open": 3,
+        "eyes_open_minutes": 53.9,
+        "false_per_hour": 3.34
+      },
+      "3.0": {
+        "n": 79,
+        "usable": 1.0,
+        "detected_within_3s": 0.0759,
+        "detected_within_5s": 0.0759,
+        "detected_within_10s": 0.1013,
+        "detected_at_all": 0.2658,
+        "detected_within_5s_among_usable": 0.0759,
+        "time_to_detect_median_s": 25.0,
+        "false_in_eyes_open": 1,
+        "eyes_open_minutes": 53.9,
+        "false_per_hour": 1.11
+      }
+    },
+    "strict": null
+  },
+  "personal_baseline": {
+    "window_s": 2.0,
+    "hold_s": 0.5,
+    "factor": 2.2,
+    "calibration": {
+      "n": 30,
+      "usable": 1.0,
+      "detected_within_3s": 0.5,
+      "detected_within_5s": 0.5,
+      "detected_within_10s": 0.5333,
+      "detected_at_all": 0.7333,
+      "detected_within_5s_among_usable": 0.5,
+      "time_to_detect_median_s": 1.25,
+      "false_in_eyes_open": 2,
+      "eyes_open_minutes": 20.5,
+      "false_per_hour": 5.86
+    },
+    "test": {
+      "n": 79,
+      "usable": 1.0,
+      "detected_within_3s": 0.3544,
+      "detected_within_5s": 0.4304,
+      "detected_within_10s": 0.481,
+      "detected_at_all": 0.6962,
+      "detected_within_5s_among_usable": 0.4304,
+      "time_to_detect_median_s": 2.7,
+      "false_in_eyes_open": 16,
+      "eyes_open_minutes": 53.9,
+      "false_per_hour": 17.8
+    },
+    "test_by_hold_s": {
+      "0.5": {
+        "n": 79,
+        "usable": 1.0,
+        "detected_within_3s": 0.3544,
+        "detected_within_5s": 0.4304,
+        "detected_within_10s": 0.481,
+        "detected_at_all": 0.6962,
+        "detected_within_5s_among_usable": 0.4304,
+        "time_to_detect_median_s": 2.7,
+        "false_in_eyes_open": 16,
+        "eyes_open_minutes": 53.9,
+        "false_per_hour": 17.8
+      },
+      "1.0": {
+        "n": 79,
+        "usable": 1.0,
+        "detected_within_3s": 0.2785,
+        "detected_within_5s": 0.3418,
+        "detected_within_10s": 0.4051,
+        "detected_at_all": 0.5823,
+        "detected_within_5s_among_usable": 0.3418,
+        "time_to_detect_median_s": 3.4,
+        "false_in_eyes_open": 10,
+        "eyes_open_minutes": 53.9,
+        "false_per_hour": 11.12
+      },
+      "2.0": {
+        "n": 79,
+        "usable": 1.0,
+        "detected_within_3s": 0.1519,
+        "detected_within_5s": 0.2658,
+        "detected_within_10s": 0.3165,
+        "detected_at_all": 0.519,
+        "detected_within_5s_among_usable": 0.2658,
+        "time_to_detect_median_s": 4.9,
+        "false_in_eyes_open": 5,
+        "eyes_open_minutes": 53.9,
+        "false_per_hour": 5.56
+      },
+      "3.0": {
+        "n": 79,
+        "usable": 1.0,
+        "detected_within_3s": 0.1013,
+        "detected_within_5s": 0.1899,
+        "detected_within_10s": 0.2532,
+        "detected_at_all": 0.4304,
+        "detected_within_5s_among_usable": 0.1899,
+        "time_to_detect_median_s": 7.0,
+        "false_in_eyes_open": 3,
+        "eyes_open_minutes": 53.9,
+        "false_per_hour": 3.34
+      }
+    },
+    "strict": {
+      "window_s": 2.0,
+      "hold_s": 2.0,
+      "factor": 2.1,
+      "test": {
+        "n": 79,
+        "usable": 1.0,
+        "detected_within_3s": 0.2025,
+        "detected_within_5s": 0.2911,
+        "detected_within_10s": 0.3671,
+        "detected_at_all": 0.5949,
+        "detected_within_5s_among_usable": 0.2911,
+        "time_to_detect_median_s": 5.1,
+        "false_in_eyes_open": 6,
+        "eyes_open_minutes": 53.9,
+        "false_per_hour": 6.67
+      }
+    }
+  },
+  "personal_both": {
+    "window_s": 2.0,
+    "hold_s": 0.5,
+    "mix": 0.8,
+    "min_rise": 2.0,
+    "calibration": {
+      "n": 30,
+      "usable": 0.4,
+      "detected_within_3s": 0.3667,
+      "detected_within_5s": 0.3667,
+      "detected_within_10s": 0.3667,
+      "detected_at_all": 0.4,
+      "detected_within_5s_among_usable": 0.9167,
+      "time_to_detect_median_s": 0.5,
+      "false_in_eyes_open": 0,
+      "eyes_open_minutes": 8.2,
+      "false_per_hour": 0.0
+    },
+    "test": {
+      "n": 79,
+      "usable": 0.3671,
+      "detected_within_3s": 0.3165,
+      "detected_within_5s": 0.3544,
+      "detected_within_10s": 0.3544,
+      "detected_at_all": 0.3671,
+      "detected_within_5s_among_usable": 0.9655,
+      "time_to_detect_median_s": 0.5,
+      "false_in_eyes_open": 20,
+      "eyes_open_minutes": 19.8,
+      "false_per_hour": 60.61
+    },
+    "test_by_hold_s": {
+      "0.5": {
+        "n": 79,
+        "usable": 0.3671,
+        "detected_within_3s": 0.3165,
+        "detected_within_5s": 0.3544,
+        "detected_within_10s": 0.3544,
+        "detected_at_all": 0.3671,
+        "detected_within_5s_among_usable": 0.9655,
+        "time_to_detect_median_s": 0.5,
+        "false_in_eyes_open": 20,
+        "eyes_open_minutes": 19.8,
+        "false_per_hour": 60.61
+      },
+      "1.0": {
+        "n": 79,
+        "usable": 0.3671,
+        "detected_within_3s": 0.3165,
+        "detected_within_5s": 0.3418,
+        "detected_within_10s": 0.3544,
+        "detected_at_all": 0.3671,
+        "detected_within_5s_among_usable": 0.931,
+        "time_to_detect_median_s": 1.0,
+        "false_in_eyes_open": 16,
+        "eyes_open_minutes": 19.8,
+        "false_per_hour": 48.48
+      },
+      "2.0": {
+        "n": 79,
+        "usable": 0.3671,
+        "detected_within_3s": 0.2152,
+        "detected_within_5s": 0.3165,
+        "detected_within_10s": 0.3291,
+        "detected_at_all": 0.3671,
+        "detected_within_5s_among_usable": 0.8621,
+        "time_to_detect_median_s": 2.0,
+        "false_in_eyes_open": 3,
+        "eyes_open_minutes": 19.8,
+        "false_per_hour": 9.09
+      },
+      "3.0": {
+        "n": 79,
+        "usable": 0.3671,
+        "detected_within_3s": 0.1646,
+        "detected_within_5s": 0.2278,
+        "detected_within_10s": 0.2785,
+        "detected_at_all": 0.3418,
+        "detected_within_5s_among_usable": 0.6207,
+        "time_to_detect_median_s": 3.7,
+        "false_in_eyes_open": 2,
+        "eyes_open_minutes": 19.8,
+        "false_per_hour": 6.06
+      }
+    },
+    "strict": {
+      "window_s": 2.0,
+      "hold_s": 0.5,
+      "mix": 0.8,
+      "min_rise": 2.0,
+      "test": {
+        "n": 79,
+        "usable": 0.3671,
+        "detected_within_3s": 0.3165,
+        "detected_within_5s": 0.3544,
+        "detected_within_10s": 0.3544,
+        "detected_at_all": 0.3671,
+        "detected_within_5s_among_usable": 0.9655,
+        "time_to_detect_median_s": 0.5,
+        "false_in_eyes_open": 20,
+        "eyes_open_minutes": 19.8,
+        "false_per_hour": 60.61
+      }
+    }
+  }
+}

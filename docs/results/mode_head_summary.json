@@ -1,0 +1,218 @@
+{
+  "params_from_earset_calibration": {
+    "rate_threshold": 0.5,
+    "dominance": 1.3,
+    "max_gap_s": 0.5,
+    "min_moves": {
+      "nod": 2,
+      "shake": 2,
+      "tilt": 2
+    }
+  },
+  "gate_g": 0.08,
+  "earset": {
+    "tilt_2_moves": {
+      "tilt_bursts": 869,
+      "tilt_recall": 0.8078,
+      "tilt_confusion": {
+        "shake": 33,
+        "none": 134,
+        "tilt": 702
+      },
+      "tilt_recall_by_wearer_mean_sd": [
+        0.8133,
+        0.2694
+      ],
+      "time_from_first_move_to_recognition_s": {
+        "median": 2.28,
+        "p90": 3.0
+      },
+      "false_tilt": {
+        "가만히": {
+          "count": 0,
+          "minutes": 80.4,
+          "per_hour": 0.0
+        },
+        "눈·눈썹": {
+          "count": 2,
+          "minutes": 486.4,
+          "per_hour": 0.25
+        },
+        "입·삼키기·씹기": {
+          "count": 5,
+          "minutes": 394.3,
+          "per_hour": 0.76
+        },
+        "말하기": {
+          "count": 11,
+          "minutes": 80.4,
+          "per_hour": 8.21
+        },
+        "걷기": {
+          "count": 2,
+          "minutes": 80.4,
+          "per_hour": 1.49
+        },
+        "달리기": {
+          "count": 1,
+          "minutes": 88.4,
+          "per_hour": 0.68
+        }
+      },
+      "false_tilt_seated": {
+        "count": 7,
+        "minutes": 961.2,
+        "per_hour": 0.44
+      }
+    },
+    "tilt_3_moves": {
+      "tilt_bursts": 869,
+      "tilt_recall": 0.6582,
+      "tilt_confusion": {
+        "shake": 40,
+        "none": 257,
+        "tilt": 572
+      },
+      "tilt_recall_by_wearer_mean_sd": [
+        0.6349,
+        0.3836
+      ],
+      "time_from_first_move_to_recognition_s": {
+        "median": 2.42,
+        "p90": 3.0
+      },
+      "false_tilt": {
+        "가만히": {
+          "count": 0,
+          "minutes": 80.4,
+          "per_hour": 0.0
+        },
+        "눈·눈썹": {
+          "count": 0,
+          "minutes": 486.4,
+          "per_hour": 0.0
+        },
+        "입·삼키기·씹기": {
+          "count": 2,
+          "minutes": 394.3,
+          "per_hour": 0.3
+        },
+        "말하기": {
+          "count": 0,
+          "minutes": 80.4,
+          "per_hour": 0.0
+        },
+        "걷기": {
+          "count": 0,
+          "minutes": 80.4,
+          "per_hour": 0.0
+        },
+        "달리기": {
+          "count": 0,
+          "minutes": 88.4,
+          "per_hour": 0.0
+        }
+      },
+      "false_tilt_seated": {
+        "count": 2,
+        "minutes": 961.2,
+        "per_hour": 0.12
+      }
+    }
+  },
+  "airpods": {
+    "note": "기울이기 지시 구간을 뺀 나머지(한 사람, 11회)",
+    "false_tilt": {
+      "nod_fast": {
+        "count": 0,
+        "minutes": 1.63
+      },
+      "nod_slow": {
+        "count": 0,
+        "minutes": 2.82
+      },
+      "shake": {
+        "count": 0,
+        "minutes": 1.07
+      },
+      "turn_fast": {
+        "count": 0,
+        "minutes": 2.1
+      },
+      "turn_slow": {
+        "count": 0,
+        "minutes": 3.25
+      },
+      "glance": {
+        "count": 3,
+        "minutes": 3.25
+      },
+      "desk": {
+        "count": 1,
+        "minutes": 38.67
+      },
+      "hold": {
+        "count": 0,
+        "minutes": 26.38
+      }
+    },
+    "false_tilt_total": {
+      "count": 4,
+      "minutes": 79.2,
+      "per_hour": 3.03
+    }
+  },
+  "vr_viewing": {
+    "data": "AVTrack360 (Fremerey et al. 2018), HTC Vive, 360도 영상 시청, 0.1초 간격·1도 단위",
+    "people": 48,
+    "videos": 960,
+    "hours": 7.91,
+    "tilt_2_moves": {
+      "count": {
+        "shake": 281,
+        "nod": 96,
+        "tilt": 14
+      },
+      "per_hour": {
+        "nod": 12.13,
+        "shake": 35.51,
+        "tilt": 1.77
+      },
+      "people_with_any": {
+        "nod": 31,
+        "shake": 43,
+        "tilt": 12
+      }
+    },
+    "tilt_3_moves": {
+      "count": {
+        "shake": 281,
+        "nod": 96,
+        "tilt": 1
+      },
+      "per_hour": {
+        "nod": 12.13,
+        "shake": 35.51,
+        "tilt": 0.13
+      },
+      "people_with_any": {
+        "nod": 31,
+        "shake": 43,
+        "tilt": 1
+      }
+    },
+    "coarse_check_on_earset": {
+      "note": "EarSet 고개 동작 기록을 0.1초·1도로 거칠게 만들었을 때의 인식률(차단 없이)",
+      "recall_at_100hz": {
+        "nod": 0.9074,
+        "shake": 0.9952,
+        "tilt": 0.8216
+      },
+      "recall_at_10hz_1deg": {
+        "nod": 0.7945,
+        "shake": 0.9845,
+        "tilt": 0.8504
+      }
+    }
+  }
+}
