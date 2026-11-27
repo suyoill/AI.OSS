@@ -1,0 +1,438 @@
+{
+  "subjects": 12,
+  "settings": {
+    "window_s": 2.0,
+    "n_consecutive": 5,
+    "stale_s": 0.5,
+    "select_timeout_s": 3.0,
+    "freeze_margin_s": 0.2,
+    "clench_k": [
+      3.0,
+      5.0
+    ],
+    "clench_duration_s": [
+      0.15,
+      0.6
+    ],
+    "emg_levels": [
+      2.0,
+      3.0,
+      5.0,
+      10.0,
+      20.0
+    ],
+    "nominal_level": 5.0,
+    "thresholds": {
+      "1": [
+        0.4796,
+        0.2
+      ],
+      "2": [
+        0.5504,
+        0.1
+      ],
+      "3": [
+        0.445,
+        0.0
+      ],
+      "4": [
+        0.4212,
+        0.0
+      ],
+      "5": [
+        0.4012,
+        0.1
+      ],
+      "6": [
+        0.4486,
+        0.15
+      ],
+      "7": [
+        0.445,
+        0.0
+      ],
+      "8": [
+        0.4406,
+        0.0
+      ],
+      "9": [
+        0.404,
+        0.05
+      ],
+      "10": [
+        0.4864,
+        0.0
+      ],
+      "11": [
+        0.4787,
+        0.2
+      ],
+      "12": [
+        0.5519,
+        0.0
+      ]
+    }
+  },
+  "A": {
+    "transitions": 828,
+    "note": "시선이 A에서 B로 옮겨간 뒤 경과 시간별, 1위로 판별된 대상의 비율(12명 평균, 표준편차). 임계값 없음.",
+    "stale_top_baseline": {
+      "0.3s": [
+        0.5976,
+        0.3376
+      ],
+      "0.5s": [
+        0.5611,
+        0.3898
+      ],
+      "1s": [
+        0.4889,
+        0.3921
+      ],
+      "1.5s": [
+        0.3169,
+        0.2542
+      ],
+      "2s": [
+        0.1333,
+        0.098
+      ]
+    },
+    "stale_top_ours": 0.0,
+    "new_top_baseline": {
+      "0.5s": [
+        0.3585,
+        0.3662
+      ],
+      "1s": [
+        0.4405,
+        0.4026
+      ],
+      "1.5s": [
+        0.5744,
+        0.3152
+      ],
+      "2s": [
+        0.7626,
+        0.1685
+      ]
+    },
+    "new_top_ours": {
+      "0.5s": [
+        0.6652,
+        0.1839
+      ],
+      "1s": [
+        0.6903,
+        0.215
+      ],
+      "1.5s": [
+        0.7688,
+        0.181
+      ],
+      "2s": [
+        0.8477,
+        0.1324
+      ]
+    },
+    "new_top_reaches_75pct_s": {
+      "baseline": 2.03,
+      "ours": 1.42
+    }
+  },
+  "B1": {
+    "ours": {
+      "n": 286,
+      "normal_correct": 231,
+      "normal_wrong": 21,
+      "normal_none": 34,
+      "normal_correct_rate": 0.8077,
+      "normal_wrong_rate": 0.0734,
+      "normal_none_rate": 0.1189,
+      "correct_by_subject": [
+        0.7389,
+        0.2337
+      ],
+      "none_no_confirm": 2,
+      "none_no_selection": 32
+    },
+    "no_tracking_rule": {
+      "n": 286,
+      "normal_correct": 231,
+      "normal_wrong": 21,
+      "normal_none": 34,
+      "normal_correct_rate": 0.8077,
+      "normal_wrong_rate": 0.0734,
+      "normal_none_rate": 0.1189,
+      "correct_by_subject": [
+        0.7389,
+        0.2337
+      ],
+      "none_no_confirm": 2,
+      "none_no_selection": 32
+    },
+    "no_freeze": {
+      "n": 286,
+      "normal_correct": 233,
+      "normal_wrong": 17,
+      "normal_none": 36,
+      "normal_correct_rate": 0.8147,
+      "normal_wrong_rate": 0.0594,
+      "normal_none_rate": 0.1259,
+      "correct_by_subject": [
+        0.7526,
+        0.2328
+      ],
+      "none_no_confirm": 2,
+      "none_no_selection": 34
+    },
+    "per_window": {
+      "n": 286,
+      "normal_correct": 3,
+      "normal_wrong": 0,
+      "normal_none": 283,
+      "normal_correct_rate": 0.0105,
+      "normal_wrong_rate": 0.0,
+      "normal_none_rate": 0.9895,
+      "correct_by_subject": [
+        0.0134,
+        0.0411
+      ],
+      "none_no_confirm": 2,
+      "none_no_selection": 281
+    }
+  },
+  "B1_ours_each_subject": {
+    "1": 0.7143,
+    "2": 0.0833,
+    "3": 0.6667,
+    "4": 0.75,
+    "5": 0.6667,
+    "6": 0.75,
+    "7": 0.8667,
+    "8": 0.9286,
+    "9": 0.8667,
+    "10": 0.6786,
+    "11": 0.9318,
+    "12": 0.963
+  },
+  "clean_replay": {
+    "minutes": 141.6,
+    "confirm_detections": 33,
+    "commands": 5,
+    "note": "턱 힘주기를 넣지 않은 재생 전체(평가 회차). 여기서 나온 확정 검출과 명령은 모두 의도하지 않은 것이다."
+  },
+  "B2": {
+    "ours": {
+      "n": 145,
+      "late_hidden": 0,
+      "late_new": 14,
+      "late_other": 2,
+      "late_none": 129,
+      "late_hidden_rate": 0.0,
+      "late_new_rate": 0.0966,
+      "late_other_rate": 0.0138,
+      "late_none_rate": 0.8897
+    },
+    "no_tracking_rule": {
+      "n": 145,
+      "late_hidden": 100,
+      "late_new": 13,
+      "late_other": 2,
+      "late_none": 30,
+      "late_hidden_rate": 0.6897,
+      "late_new_rate": 0.0897,
+      "late_other_rate": 0.0138,
+      "late_none_rate": 0.2069
+    },
+    "no_freeze": {
+      "n": 145,
+      "late_hidden": 0,
+      "late_new": 17,
+      "late_other": 1,
+      "late_none": 127,
+      "late_hidden_rate": 0.0,
+      "late_new_rate": 0.1172,
+      "late_other_rate": 0.0069,
+      "late_none_rate": 0.8759
+    },
+    "per_window": {
+      "n": 145,
+      "late_hidden": 0,
+      "late_new": 0,
+      "late_other": 0,
+      "late_none": 145,
+      "late_hidden_rate": 0.0,
+      "late_new_rate": 0.0,
+      "late_other_rate": 0.0,
+      "late_none_rate": 1.0
+    }
+  },
+  "B3": {
+    "rest_minutes": 17.9,
+    "commands": 0,
+    "confirm_detections": 4,
+    "selected_time_frac": 0.1521
+  },
+  "selection_state": {
+    "correct": 0.8283,
+    "wrong": 0.0742,
+    "none": 0.0975,
+    "reached": 0.8941,
+    "first_correct_s_median": 1.85,
+    "note": "근전도를 넣지 않은 재생. 시선 전환 3초 뒤부터 시행 끝까지의 선택 상태 비율."
+  },
+  "unplanned_commands_nominal": {
+    "ours": 2,
+    "no_tracking_rule": 2,
+    "no_freeze": 1,
+    "per_window": 1
+  },
+  "C": {
+    "2": {
+      "ours": {
+        "n": 286,
+        "normal_correct": 105,
+        "normal_wrong": 2,
+        "normal_none": 179,
+        "normal_correct_rate": 0.3671,
+        "normal_wrong_rate": 0.007,
+        "normal_none_rate": 0.6259
+      },
+      "no_freeze": {
+        "n": 286,
+        "normal_correct": 106,
+        "normal_wrong": 1,
+        "normal_none": 179,
+        "normal_correct_rate": 0.3706,
+        "normal_wrong_rate": 0.0035,
+        "normal_none_rate": 0.6259
+      },
+      "per_window": {
+        "n": 286,
+        "normal_correct": 27,
+        "normal_wrong": 0,
+        "normal_none": 259,
+        "normal_correct_rate": 0.0944,
+        "normal_wrong_rate": 0.0,
+        "normal_none_rate": 0.9056
+      }
+    },
+    "3": {
+      "ours": {
+        "n": 286,
+        "normal_correct": 199,
+        "normal_wrong": 19,
+        "normal_none": 68,
+        "normal_correct_rate": 0.6958,
+        "normal_wrong_rate": 0.0664,
+        "normal_none_rate": 0.2378
+      },
+      "no_freeze": {
+        "n": 286,
+        "normal_correct": 200,
+        "normal_wrong": 16,
+        "normal_none": 70,
+        "normal_correct_rate": 0.6993,
+        "normal_wrong_rate": 0.0559,
+        "normal_none_rate": 0.2448
+      },
+      "per_window": {
+        "n": 286,
+        "normal_correct": 12,
+        "normal_wrong": 0,
+        "normal_none": 274,
+        "normal_correct_rate": 0.042,
+        "normal_wrong_rate": 0.0,
+        "normal_none_rate": 0.958
+      }
+    },
+    "5": {
+      "ours": {
+        "n": 286,
+        "normal_correct": 231,
+        "normal_wrong": 21,
+        "normal_none": 34,
+        "normal_correct_rate": 0.8077,
+        "normal_wrong_rate": 0.0734,
+        "normal_none_rate": 0.1189
+      },
+      "no_freeze": {
+        "n": 286,
+        "normal_correct": 233,
+        "normal_wrong": 17,
+        "normal_none": 36,
+        "normal_correct_rate": 0.8147,
+        "normal_wrong_rate": 0.0594,
+        "normal_none_rate": 0.1259
+      },
+      "per_window": {
+        "n": 286,
+        "normal_correct": 3,
+        "normal_wrong": 0,
+        "normal_none": 283,
+        "normal_correct_rate": 0.0105,
+        "normal_wrong_rate": 0.0,
+        "normal_none_rate": 0.9895
+      }
+    },
+    "10": {
+      "ours": {
+        "n": 286,
+        "normal_correct": 231,
+        "normal_wrong": 22,
+        "normal_none": 33,
+        "normal_correct_rate": 0.8077,
+        "normal_wrong_rate": 0.0769,
+        "normal_none_rate": 0.1154
+      },
+      "no_freeze": {
+        "n": 286,
+        "normal_correct": 234,
+        "normal_wrong": 17,
+        "normal_none": 35,
+        "normal_correct_rate": 0.8182,
+        "normal_wrong_rate": 0.0594,
+        "normal_none_rate": 0.1224
+      },
+      "per_window": {
+        "n": 286,
+        "normal_correct": 0,
+        "normal_wrong": 0,
+        "normal_none": 286,
+        "normal_correct_rate": 0.0,
+        "normal_wrong_rate": 0.0,
+        "normal_none_rate": 1.0
+      }
+    },
+    "20": {
+      "ours": {
+        "n": 286,
+        "normal_correct": 228,
+        "normal_wrong": 20,
+        "normal_none": 38,
+        "normal_correct_rate": 0.7972,
+        "normal_wrong_rate": 0.0699,
+        "normal_none_rate": 0.1329
+      },
+      "no_freeze": {
+        "n": 286,
+        "normal_correct": 231,
+        "normal_wrong": 16,
+        "normal_none": 39,
+        "normal_correct_rate": 0.8077,
+        "normal_wrong_rate": 0.0559,
+        "normal_none_rate": 0.1364
+      },
+      "per_window": {
+        "n": 286,
+        "normal_correct": 0,
+        "normal_wrong": 0,
+        "normal_none": 286,
+        "normal_correct_rate": 0.0,
+        "normal_wrong_rate": 0.0,
+        "normal_none_rate": 1.0
+      }
+    }
+  }
+}
