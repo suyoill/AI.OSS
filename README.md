@@ -123,6 +123,7 @@ python scripts/run_head_switch.py            # 화면 전환: 고개 기울이�
 python scripts/download_eegbci.py            # 눈 뜬·감은 공개 뇌파 280MB 받기
 python scripts/run_eyes_closed.py            # 화면 전환: 눈 감기
 python scripts/run_logic_sims.py             # 깜빡임 총량, 상호 선택
+python scripts/make_deck_figures.py          # 발표 덱에 넣을 그래프와 그림 만들기
 python scripts/run_simulations.py            # 합성 신호 시뮬레이션
 ```
 

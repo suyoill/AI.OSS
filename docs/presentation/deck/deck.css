@@ -104,3 +104,27 @@ table { font-size: 30px; color: var(--ink); width: 100%; }
 
 .rise { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+
+/* 그림과 그래프 */
+.shot { border-radius: 40px; }
+.shotcap { font-size: 24px; color: var(--ondarksub); }
+.figcard {
+  background: var(--tint);
+  border-radius: 32px;
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+section.tint .figcard { background: var(--card); }
+.figcap { font-size: 26px; font-weight: 700; color: var(--sub); align-self: flex-start; }
+.stat { font-size: 28px; line-height: 1.45; color: var(--sub); align-self: flex-start; }
+.stat b { color: var(--ink); font-weight: 700; }
+.note { font-size: 28px; line-height: 1.5; color: var(--sub); }
+.card.tight { padding: 32px 40px; gap: 8px; }
+.card.tight .num { font-size: 96px; letter-spacing: -2px; }
+.card.mini { padding: 24px 36px; gap: 4px; flex: none; }
+.card.mini .t { font-size: 36px; }
