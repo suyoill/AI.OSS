@@ -65,6 +65,7 @@ class PersonSelector:
         self.table = table
         self.cfg = config or SelectorConfig()
         self.selected: int | None = None
+        self.last_decision: int | None = None   # 가장 최근 창이 확실하게 가리킨 장치(없으면 None)
         self.frozen = False
         self.commands: list[Command] = []
         self.log: list[tuple] = []
@@ -109,6 +110,7 @@ class PersonSelector:
     def on_scores(self, t: float, freqs, scores, reference_score: float | None = None) -> None:
         """t: 창의 끝 시각. freqs/scores: eligible()의 주파수와 그 점수."""
         if self.frozen:
+            self.last_decision = None
             return  # 판정 구간에는 갱신하지 않는다
         dev = None
         scores = np.asarray(scores, dtype=float)
@@ -121,6 +123,7 @@ class PersonSelector:
                 ok = ok and scores[i] >= self.cfg.reference_ratio * reference_score
             if ok:
                 dev = self.table.device_for(float(freqs[i]))
+        self.last_decision = dev
         if dev is None:
             self._streak_dev, self._streak_n = None, 0
         else:
