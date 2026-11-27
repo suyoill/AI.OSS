@@ -88,3 +88,35 @@ class SsvepSynth:
             gain = np.sqrt(bg[ref].var() * 10 ** (snr_db / 10) / (s[ref].var() + 1e-12))
             x = bg + gain * s
         return scale_uv * x
+
+
+def emg_burst(rng: np.random.Generator, n_channels: int, n_samples: int, fs: float,
+              ramp_s: float = 0.04, common_ratio: float = 0.5) -> np.ndarray:
+    """합성 근전도(턱 힘주기 흉내): 20Hz 이상 광대역 잡음에 부드러운 시작·끝을 준 것. 평탄부 RMS 1.
+
+    실제 근전도를 잰 것이 아니다. 근육 수축이 판별에 주는 영향을 '크기를 바꿔 가며' 보려고 만든 신호다.
+    """
+    hi = min(110.0, 0.45 * fs)
+    sos = butter(4, [20.0, hi], btype="bandpass", fs=fs, output="sos")
+    pad = int(fs)
+    raw = rng.standard_normal((n_channels + 1, n_samples + 2 * pad))
+    y = sosfiltfilt(sos, raw, axis=1)[:, pad:pad + n_samples]
+    y /= y.std(axis=1, keepdims=True) + 1e-12
+    x = np.sqrt(1 - common_ratio) * y[:n_channels] + np.sqrt(common_ratio) * y[n_channels:]
+    env = np.ones(n_samples)
+    r = max(1, min(int(ramp_s * fs), n_samples // 2))
+    ramp = 0.5 * (1 - np.cos(np.pi * np.arange(r) / r))
+    env[:r], env[-r:] = ramp, ramp[::-1]
+    return x * env
+
+
+def motion_artifact(rng: np.random.Generator, n_channels: int, n_samples: int, fs: float,
+                    tau_s: float = 0.3) -> np.ndarray:
+    """합성 전극 흔들림: 갑자기 어긋났다가 천천히 돌아오는 느린 파형 + 감쇠 진동. 최대 크기 약 1."""
+    t = np.arange(n_samples) / fs
+    f = rng.uniform(3.0, 8.0)
+    shape = np.exp(-t / tau_s) * (0.6 + 0.4 * np.cos(2 * np.pi * f * t))
+    r = max(1, int(0.02 * fs))
+    shape[:r] *= np.linspace(0, 1, r)
+    gains = rng.uniform(0.3, 1.0, n_channels) * rng.choice([-1.0, 1.0], n_channels)
+    return gains[:, None] * shape[None, :]
