@@ -29,6 +29,7 @@
 | 2026-11-27 | 내년 계획을 정함: 운동 상상으로 확정, 틀린 결과의 자동 취소, 부호로 깜빡이는 자극. 특허 명세서에 변형예로 먼저 넣음 | `docs/final-report.md` 7절 |
 | 2026-11-27 | 발표 덱을 본 발표 8장과 부록 5장으로 줄임: 표지 제목을 활동 주제로 바꾸고 헤드셋 구상 이미지를 뺌. 문제와 해법, 결과 네 장을 두 장으로 합치고 그래프를 카드 크기에 맞춰 다시 그림. 내려받은 PPTX 두 가지(현재 글꼴, 기본 글꼴)를 PowerPoint로 열어 13장을 확인 | `docs/presentation/deck`, `docs/presentation/script.md`, `scripts/make_deck_figures.py` |
 | 2026-11-28 | 발표 대본을 소리 내어 읽는 음절로 다시 재 보니 5분을 넘어(보통 속도 5분 7초), 장마다 화면의 큰 숫자만 말하도록 줄임: 855음절, 보통 속도 3분 39초 | `docs/presentation/script.md`, `docs/presentation/deck/slides` |
+| 2026-11-28 | 기존 기술과의 차이와 특허 출원 준비(출원 전)를 부록에서 본 발표 3번으로 옮김. 부록은 네 장, 대본은 898음절로 보통 속도 3분 52초 | `docs/presentation/deck`, `docs/presentation/script.md` |
 | 2026-12-03 | 최종발표(예정) | 발표 자료 |
 
 ## 계획 점검 요약 (그릴미 10회)
