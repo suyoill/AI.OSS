@@ -1,0 +1,63 @@
+{
+  "note": "실제 뇌파(Kalunga2016 평가 회차)와 실제 이어폰 동작(EarSet 평가 참가자)을 함께 재생. 두 기록의 사람은 다르다.",
+  "gesture_params": {
+    "rate_threshold": 0.5,
+    "dominance": 1.3,
+    "max_gap_s": 0.5,
+    "min_moves": {
+      "nod": 2,
+      "shake": 2,
+      "tilt": 2
+    }
+  },
+  "nod_confirm": {
+    "n": 281,
+    "correct": 212,
+    "wrong": 17,
+    "none": 52,
+    "correct_rate": 0.7544,
+    "wrong_rate": 0.0605,
+    "none_rate": 0.1851,
+    "none_no_selection": 35,
+    "none_no_gesture": 17,
+    "latency_s_median": 1.93
+  },
+  "after_hidden": {
+    "ours": {
+      "n": 90,
+      "hidden": 0,
+      "new": 13,
+      "other": 0,
+      "none": 77,
+      "hidden_rate": 0.0,
+      "new_rate": 0.1444,
+      "other_rate": 0.0,
+      "none_rate": 0.8556
+    },
+    "no_tracking_rule": {
+      "n": 90,
+      "hidden": 59,
+      "new": 12,
+      "other": 0,
+      "none": 19,
+      "hidden_rate": 0.6556,
+      "new_rate": 0.1333,
+      "other_rate": 0.0,
+      "none_rate": 0.2111
+    }
+  },
+  "shake_cancel": {
+    "n": 107,
+    "ok": 106,
+    "sent": 1,
+    "missed": 0,
+    "ok_rate": 0.9907,
+    "sent_rate": 0.0093,
+    "missed_rate": 0.0
+  },
+  "rest": {
+    "minutes": 18.3,
+    "commands": 0
+  },
+  "unplanned_commands": 3
+}
