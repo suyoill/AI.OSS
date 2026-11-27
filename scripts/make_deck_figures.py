@@ -9,6 +9,7 @@
 - motion_trace.png: 실제 에어팟 기록에서 끄덕임을 인식한 구간
 - switch_timeline.png: 턱 한 번은 명령, 턱 두 번은 화면 전환(실제 뇌파 재생, 턱 힘주기는 합성 근전도)
 - how_scene.png, core_*.png: 방법을 설명하는 그림(자료가 아니라 설명용 그림이다)
+- use_scene.png: 활용 예시. 드론 FPV에서 당황하면 드론을 세우고 옆 사람에게 조종을 넘기는 장면(구상 그림이다)
 
 사용법:
     python scripts/make_deck_figures.py [그림 이름 ...]
@@ -401,9 +402,71 @@ def core_dose(plt):
     save(fig, "core_dose.png")
 
 
+def drone(ax, x, y, s=1.0, color=INK, rotor="white"):
+    """위에서 본 쿼드콥터: X자 팔, 프로펠러 넷, 가운데 몸통."""
+    from matplotlib.patches import Circle, FancyBboxPatch
+
+    arm = 0.36 * s
+    for dx, dy in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+        ax.plot([x, x + arm * dx], [y, y + arm * dy], color=color, lw=4, solid_capstyle="round", zorder=4)
+        ax.add_patch(Circle((x + arm * dx, y + arm * dy), 0.2 * s, fc=rotor, ec=color, lw=2.5, zorder=5))
+    ax.add_patch(FancyBboxPatch((x - 0.16 * s, y - 0.16 * s), 0.32 * s, 0.32 * s,
+                                boxstyle=f"round,pad=0,rounding_size={0.08 * s}", fc=color, ec="none", zorder=6))
+
+
+def mode_pill(ax, x, y, text, dark):
+    """지금 보는 화면: 몰입 화면(FPV)은 어둡게, 바깥이 보이는 화면(AR)은 밝게."""
+    from matplotlib.patches import FancyBboxPatch
+
+    w, h = 1.0, 0.44
+    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle=f"round,pad=0,rounding_size={h / 2}",
+                                fc=INK if dark else BLUEBG, ec="none", zorder=6))
+    ax.text(x, y - 0.01, text, ha="center", va="center", color="white" if dark else BLUE, fontsize=FS - 1, zorder=7)
+
+
+def speed_lines(ax, x, y, color, n=3, length=0.5, gap=0.17):
+    for k in range(n):
+        yy = y + (k - (n - 1) / 2) * gap
+        ax.plot([x - length, x], [yy, yy], color=color, lw=3.5, solid_capstyle="round", zorder=2)
+
+
+def use_scene(plt):
+    """활용 예시: 당황하면 드론을 세우고, 바깥 화면에서 옆 사람에게 조종을 넘긴다(구상 그림이다)."""
+    from matplotlib.patches import Circle, Ellipse
+
+    fig, ax = canvas(plt, 16.64, 2.64)
+    y0 = -0.15   # 사람 그림의 바닥(아래가 조금 잘린다)
+    # 1. FPV로 조종하다 당황한다
+    a1 = person(ax, 1.25, y0, 0.78, body=LINE)
+    mode_pill(ax, 1.25, a1 + 0.78, "FPV", True)
+    ax.add_patch(Circle((2.05, a1 + 0.5), 0.24, fc=RED, ec="none", zorder=6))
+    ax.text(2.05, a1 + 0.49, "!", ha="center", va="center", color="white", fontsize=FS + 2, zorder=7)
+    drone(ax, 3.35, 1.35, 0.9)
+    speed_lines(ax, 2.75, 1.35, SOFT)
+    # 2. 드론은 조작 없이 그 자리에 떠 있다
+    drone(ax, 6.24, 1.45, 0.9)
+    ax.add_patch(Circle((6.24, 1.45), 0.78, fc="none", ec=BLUE, lw=2.5, ls=(0, (3, 3)), zorder=3))
+    ax.add_patch(Ellipse((6.24, 0.15), 1.1, 0.2, fc=LINE, ec="none", zorder=1))
+    # 3. 바깥 화면으로 바꾸고, 옆 사람을 보고 넘긴다
+    a3 = person(ax, 9.2, y0, 0.78, body=LINE)
+    mode_pill(ax, 9.2, a3 + 0.78, "AR", False)
+    b3 = person(ax, 11.7, y0, 0.78, body=BLUE)
+    wave_pill(ax, 11.7, b3 + 0.78, 2, BLUE, w=1.0, h=0.44)
+    ax.plot([9.7, 11.15], [a3 + 0.05, b3 + 0.7], color=BLUE, lw=3, ls=(0, (2, 2)), zorder=1)
+    # 4. 받은 사람이 FPV로 들어가 이어받는다
+    b4 = person(ax, 13.65, y0, 0.78, body=BLUE)
+    mode_pill(ax, 13.65, b4 + 0.78, "FPV", True)
+    drone(ax, 15.75, 1.35, 0.9)
+    speed_lines(ax, 15.15, 1.35, BLUE)
+    # 화살표는 아래 네 칸(슬라이드의 단계 설명) 사이 경계에 둔다
+    for x in (4.08, 8.32, 12.56):
+        ax.text(x, 1.2, "›", ha="center", va="center", color=SOFT, fontsize=FS + 22, zorder=1)
+    save(fig, "use_scene.png")
+
+
 FIGURES = {"accuracy": accuracy, "proof_timeline": proof_timeline, "switch_timeline": switch_timeline,
            "motion_trace": motion_trace, "how_scene": how_scene,
-           "core_hidden": core_hidden, "core_freeze": core_freeze, "core_dose": core_dose}
+           "core_hidden": core_hidden, "core_freeze": core_freeze, "core_dose": core_dose, "use_scene": use_scene}
 
 
 def main() -> int:

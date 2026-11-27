@@ -167,3 +167,8 @@ section.tint .rescard { background: var(--card); }
 .mute { color: var(--mute); }
 .figcard .t { font-size: 36px; font-weight: 700; line-height: 1.32; letter-spacing: -0.5px; align-self: flex-start; }
 .card.mini.fill { flex: 1; justify-content: center; }
+
+/* 활용 예시의 단계별 상태 표시: 구현(●), 일부 구현(◐), 다음 단계(○) */
+.st-done { color: var(--blue); }
+.st-part { color: var(--sub); }
+.st-next { color: var(--mute); }
