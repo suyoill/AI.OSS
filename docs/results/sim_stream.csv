@@ -1,0 +1,5 @@
+loss_setting,packets_generated,injected_missing_samples,detected_missing_samples,injected_duplicates,detected_duplicates,late_dropped,measured_loss_pct,match
+0.0,6000,0,0,17,17,0,0.0,True
+0.001,6000,30,30,18,18,0,0.1,True
+0.01,6000,175,175,27,27,0,0.583,True
+0.05,6000,1485,1485,23,23,0,4.95,True

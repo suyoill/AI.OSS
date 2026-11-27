@@ -1,0 +1,29 @@
+{
+  "no_control": {
+    "snr_db": -10,
+    "refractory_s": 1.0,
+    "n_consecutive": 2,
+    "found_zero_false_setting": true,
+    "rest_minutes_per_part": 2.0,
+    "tasks_per_part": 12,
+    "min_score": 1.0436,
+    "margin": 0.0,
+    "B_false_per_min": 0.0,
+    "B_task_success": 0.667,
+    "B_task_wrong": 0.0,
+    "B_task_miss": 0.333,
+    "B_first_selection_s_median": 4.3
+  },
+  "stream_latency": {
+    "packets": 1500,
+    "p50_ms": 0.442,
+    "p95_ms": 0.752,
+    "max_ms": 0.934,
+    "seconds": 30
+  },
+  "stream_all_match": true,
+  "fbcca_2s_snr-15": 0.5917,
+  "cca_2s_snr-15": 0.35,
+  "runtime_s": 87.0,
+  "quick": false
+}
