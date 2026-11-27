@@ -8,6 +8,9 @@
 | BrainFlow (MIT) | 입문 이슈 #619 채널 재참조 기능 | 검토 중 | https://github.com/brainflow-dev/brainflow/issues/619 |
 | LSL4Unity (MIT) | Android·Quest 빌드 문제(#50, #61, #70) 재현과 수정 또는 빌드 안내 문서 | 준비 중: Quest 빌드 단계에서 재현 | https://github.com/labstreaminglayer/LSL4Unity/issues |
 
+| AirPodsPro-Motion-Sampler (MIT) | CSV에 센서 시각(`CMDeviceMotion.timestamp`) 열을 더하자는 제안 | 초안 준비: 실제 에어팟 기록으로 시각 간격을 확인한 뒤 제출 | https://github.com/tukuyo/AirPodsPro-Motion-Sampler |
+| LibrePods (GPL-3.0) | Linux 쪽에 없는 머리 동작 기능에 우리 인식 규칙을 보태는 방안 | 조사 단계: 에어팟과 Linux·Android 기기가 필요 | https://github.com/librepods-org/librepods |
+
 우리 저장소의 사람 선택 모듈(`tracking`, `selector`, `confirm`)은 특정 보드에 묶이지 않게 만들었다.
 BrainFlow로 받은 뇌파에도 그대로 붙일 수 있어, 보드 지원 PR과 함께 예제로 낼 수 있다.
 
@@ -27,6 +30,21 @@ BrainFlow의 "새 보드 추가" 절차에서 요구하는 CI용 에뮬레이터
 > that detects lost/duplicated/reordered packets. Before opening a PR we would like to ask whether a
 > new board id for this device would be welcome, and whether reusing the existing emulator pattern
 > for CI is the preferred way.
+
+## AirPodsPro-Motion-Sampler 제안 이슈 초안
+
+> **Title:** Suggestion: also export `CMDeviceMotion.timestamp` in the CSV
+>
+> Thanks for this sampler. The CSV `Timestamp` column is `Date().timeIntervalSince1970` taken when each
+> row is written, so the spacing between rows follows the callback timing rather than the sensor clock.
+> For signal processing on the exported file (e.g. integrating rotation rate or detecting head gestures)
+> the sensor time `motion.timestamp` is more useful. Would you accept a PR that adds a `SensorTimestamp`
+> column at the end, keeping the existing columns unchanged for compatibility?
+>
+> Context: we read this CSV format in an open-source head-gesture detector (nod / shake) and would like
+> to verify it on real AirPods recordings.
+
+제출 전에 할 일: 실제 에어팟 프로와 아이폰으로 한 번 기록해, 기록 간격이 실제로 고르지 않은지 숫자로 확인한다.
 
 ## 진행 방식
 

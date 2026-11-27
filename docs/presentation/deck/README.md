@@ -1,6 +1,6 @@
 # 발표 덱 원본
 
-Claude Slides 덱 "AI·OSS 동아리 최종발표: eegxr"의 원본 파일이다. 본 발표 9장과 질의응답용 부록 7장.
+Claude Slides 덱 "AI·OSS 동아리 최종발표: eegxr"의 원본 파일이다. 본 발표 10장과 질의응답용 부록 8장.
 
 - `deck.json`: 슬라이드 순서와 글꼴
 - `deck.css`: 공통 스타일

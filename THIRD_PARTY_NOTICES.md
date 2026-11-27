@@ -14,6 +14,15 @@
 라이선스 확인 방법: 각 프로젝트 저장소의 LICENSE 파일을 직접 열어 확인했다(2026-11-27).
 GPL 계열 코드(예: MetaBCI)는 참고만 하고 섞지 않는다.
 
+## 참고한 오픈소스 (코드를 가져오지 않음)
+
+| 이름 | 무엇을 참고했나 | 라이선스 |
+|---|---|---|
+| AirPodsPro-Motion-Sampler | 에어팟 동작을 기록하는 CSV의 열 이름과 순서(`motion.read_airpods_csv`가 이 형식을 읽는다) | MIT |
+| LibrePods | 에어팟 머리 추적 패킷에 대한 문서(이 저장소의 코드에는 쓰지 않음) | GPL-3.0 |
+
+고개 동작 인식(`motion.py`)은 다른 저장소의 코드를 보기 전에 직접 만들었다.
+
 ## 알고리즘 출처
 
 논문을 보고 직접 구현했다.
@@ -29,3 +38,7 @@ GPL 계열 코드(예: MetaBCI)는 참고만 하고 섞지 않는다.
   - 데이터 파일은 이 저장소에 넣지 않는다. `scripts/download_kalunga2016.py`로 각자 받는다.
   - `docs/results`의 kalunga·person 그림과 표는 이 데이터로 계산한 결과이며, 그림마다 출처를 적었다.
   - 이 데이터의 파일은 진폭 단위가 맞지 않아(수 mV로 읽힘) 크기는 상대값으로만 썼다.
+- EarSet 데이터셋: Montanari, A., Ferlini, A., Balaji, A. N., Mascolo, C., Kawsar, F. (2023). EarSet: A Multi-Modal Dataset for Studying the Impact of Head and Facial Movements on In-Ear PPG Signals. Scientific Data 10, 850.
+  - 데이터: https://doi.org/10.5281/zenodo.8142332 (CC-BY-4.0). 귀 안 관성 센서 기록만 썼다.
+  - 데이터 파일은 이 저장소에 넣지 않는다. `scripts/download_earset.py`로 각자 받는다.
+  - `docs/results`의 gesture·nod_confirm 그림과 표는 이 데이터로 계산한 결과이며, 그림마다 출처를 적었다.
