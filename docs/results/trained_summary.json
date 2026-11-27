@@ -1,0 +1,442 @@
+{
+  "subjects": 12,
+  "protocol": "사람마다 첫 회차로 학습(학습 없는 방식은 임계값만 정함), 나머지 회차로만 평가. 설계값은 첫 회차 안의 교차 검증으로 고름.",
+  "evaluation_runs": 24,
+  "calibration": {
+    "labelled_seconds_per_person": [
+      137.4479,
+      13.3923
+    ],
+    "training_windows_per_person": [
+      270.6667,
+      26.3726
+    ],
+    "cv_balanced_accuracy": {
+      "half_band_1Hz_shrink_0.05": [
+        0.7403,
+        0.1229
+      ],
+      "half_band_1Hz_shrink_0.2": [
+        0.7267,
+        0.1313
+      ],
+      "half_band_2Hz_shrink_0.05": [
+        0.7388,
+        0.1225
+      ],
+      "half_band_2Hz_shrink_0.2": [
+        0.7068,
+        0.137
+      ]
+    },
+    "chosen": {
+      "half_band_hz": 1.0,
+      "shrink": 0.05
+    }
+  },
+  "per_user_choice": {
+    "rule": "첫 회차의 같은 창에서 상태별 맞힌 비율의 평균이 더 높은 판별기를 그 사람에게 쓴다. 평가 회차는 보지 않는다.",
+    "scores_on_first_run": {
+      "1": {
+        "fbcca": 0.6561,
+        "trained": 0.6574,
+        "use": "trained"
+      },
+      "2": {
+        "fbcca": 0.4643,
+        "trained": 0.7527,
+        "use": "trained"
+      },
+      "3": {
+        "fbcca": 0.9614,
+        "trained": 0.8583,
+        "use": "fbcca"
+      },
+      "4": {
+        "fbcca": 0.9169,
+        "trained": 0.762,
+        "use": "fbcca"
+      },
+      "5": {
+        "fbcca": 0.7246,
+        "trained": 0.5459,
+        "use": "fbcca"
+      },
+      "6": {
+        "fbcca": 0.7403,
+        "trained": 0.7273,
+        "use": "fbcca"
+      },
+      "7": {
+        "fbcca": 0.9614,
+        "trained": 0.8583,
+        "use": "fbcca"
+      },
+      "8": {
+        "fbcca": 0.6852,
+        "trained": 0.771,
+        "use": "trained"
+      },
+      "9": {
+        "fbcca": 0.7774,
+        "trained": 0.5902,
+        "use": "fbcca"
+      },
+      "10": {
+        "fbcca": 0.8322,
+        "trained": 0.6953,
+        "use": "fbcca"
+      },
+      "11": {
+        "fbcca": 0.7097,
+        "trained": 0.6739,
+        "use": "fbcca"
+      },
+      "12": {
+        "fbcca": 0.9773,
+        "trained": 0.9909,
+        "use": "trained"
+      }
+    },
+    "users_given_trained_model": [
+      1,
+      2,
+      8,
+      12
+    ]
+  },
+  "window_sweep": {
+    "fbcca_1s": [
+      0.6574,
+      0.1963
+    ],
+    "fbcca_2s": [
+      0.8284,
+      0.1807
+    ],
+    "fbcca_3s": [
+      0.9045,
+      0.1302
+    ],
+    "fbcca_4s": [
+      0.91,
+      0.1008
+    ],
+    "fbcca_5s": [
+      0.9019,
+      0.13
+    ],
+    "trained_1s": [
+      0.5906,
+      0.1921
+    ],
+    "trained_2s": [
+      0.6921,
+      0.1801
+    ],
+    "trained_3s": [
+      0.7561,
+      0.17
+    ],
+    "trained_4s": [
+      0.7839,
+      0.1831
+    ],
+    "trained_5s": [
+      0.8018,
+      0.1521
+    ],
+    "trained_with_rest_1s": [
+      0.5308,
+      0.1556
+    ],
+    "trained_with_rest_2s": [
+      0.594,
+      0.1612
+    ],
+    "trained_with_rest_3s": [
+      0.6213,
+      0.1715
+    ],
+    "trained_with_rest_4s": [
+      0.6699,
+      0.168
+    ],
+    "trained_with_rest_5s": [
+      0.6803,
+      0.1646
+    ],
+    "chosen_1s": [
+      0.6626,
+      0.1956
+    ],
+    "chosen_2s": [
+      0.8197,
+      0.1832
+    ],
+    "chosen_3s": [
+      0.9002,
+      0.1334
+    ],
+    "chosen_4s": [
+      0.9022,
+      0.1478
+    ],
+    "chosen_5s": [
+      0.9175,
+      0.1079
+    ]
+  },
+  "ticks": {
+    "fbcca": {
+      "forced3": [
+        0.8811,
+        0.1229
+      ],
+      "rest_false_select": [
+        0.067,
+        0.0955
+      ],
+      "stim_correct": [
+        0.7195,
+        0.2228
+      ],
+      "stim_wrong": [
+        0.0215,
+        0.0318
+      ],
+      "stim_no_select": [
+        0.259,
+        0.2157
+      ]
+    },
+    "trained": {
+      "forced3": [
+        0.7174,
+        0.1561
+      ],
+      "rest_false_select": [
+        0.2977,
+        0.2616
+      ],
+      "stim_correct": [
+        0.5821,
+        0.155
+      ],
+      "stim_wrong": [
+        0.2103,
+        0.1791
+      ],
+      "stim_no_select": [
+        0.2075,
+        0.1944
+      ]
+    },
+    "chosen": {
+      "forced3": [
+        0.8647,
+        0.1482
+      ],
+      "rest_false_select": [
+        0.1262,
+        0.1273
+      ],
+      "stim_correct": [
+        0.7315,
+        0.1548
+      ],
+      "stim_wrong": [
+        0.0704,
+        0.1354
+      ],
+      "stim_no_select": [
+        0.1981,
+        0.1126
+      ]
+    }
+  },
+  "replay_clean": {
+    "fbcca": {
+      "minutes": 141.6,
+      "rest_minutes": 17.9,
+      "rest_selected_time_frac": 0.1521,
+      "rest_selected_time_frac_by_subject": [
+        0.1412,
+        0.1934
+      ],
+      "rest_commands": 0,
+      "commands": 5,
+      "stim_selected_correct": 0.8283,
+      "stim_selected_wrong": 0.0742,
+      "stim_selected_none": 0.0975,
+      "reached": 0.8941,
+      "first_correct_s_median": 1.85
+    },
+    "trained": {
+      "minutes": 141.6,
+      "rest_minutes": 17.9,
+      "rest_selected_time_frac": 0.5141,
+      "rest_selected_time_frac_by_subject": [
+        0.4954,
+        0.3066
+      ],
+      "rest_commands": 0,
+      "commands": 16,
+      "stim_selected_correct": 0.6771,
+      "stim_selected_wrong": 0.241,
+      "stim_selected_none": 0.0819,
+      "reached": 0.8698,
+      "first_correct_s_median": 1.6
+    },
+    "chosen": {
+      "minutes": 141.6,
+      "rest_minutes": 17.9,
+      "rest_selected_time_frac": 0.2255,
+      "rest_selected_time_frac_by_subject": [
+        0.2662,
+        0.2509
+      ],
+      "rest_commands": 0,
+      "commands": 9,
+      "stim_selected_correct": 0.8317,
+      "stim_selected_wrong": 0.0973,
+      "stim_selected_none": 0.071,
+      "reached": 0.9271,
+      "first_correct_s_median": null
+    }
+  },
+  "replay_with_clench": {
+    "fbcca": {
+      "deliver": {
+        "n": 286,
+        "normal_correct": 231,
+        "normal_wrong": 21,
+        "normal_none": 34,
+        "normal_correct_rate": 0.8077,
+        "normal_wrong_rate": 0.0734,
+        "normal_none_rate": 0.1189,
+        "correct_by_subject": [
+          0.7389,
+          0.2337
+        ]
+      },
+      "hidden": {
+        "n": 145,
+        "late_hidden": 0,
+        "late_new": 14,
+        "late_other": 2,
+        "late_none": 129,
+        "late_hidden_rate": 0.0,
+        "late_new_rate": 0.0966,
+        "late_other_rate": 0.0138,
+        "late_none_rate": 0.8897
+      },
+      "none_no_confirm": 2,
+      "none_no_selection": 32,
+      "unplanned": 2
+    },
+    "trained": {
+      "deliver": {
+        "n": 286,
+        "normal_correct": 188,
+        "normal_wrong": 66,
+        "normal_none": 32,
+        "normal_correct_rate": 0.6573,
+        "normal_wrong_rate": 0.2308,
+        "normal_none_rate": 0.1119,
+        "correct_by_subject": [
+          0.6057,
+          0.2093
+        ]
+      },
+      "hidden": {
+        "n": 145,
+        "late_hidden": 0,
+        "late_new": 36,
+        "late_other": 20,
+        "late_none": 89,
+        "late_hidden_rate": 0.0,
+        "late_new_rate": 0.2483,
+        "late_other_rate": 0.1379,
+        "late_none_rate": 0.6138
+      },
+      "none_no_confirm": 2,
+      "none_no_selection": 30,
+      "unplanned": 16
+    },
+    "chosen": {
+      "deliver": {
+        "n": 286,
+        "normal_correct": 233,
+        "normal_wrong": 27,
+        "normal_none": 26,
+        "normal_correct_rate": 0.8147,
+        "normal_wrong_rate": 0.0944,
+        "normal_none_rate": 0.0909,
+        "correct_by_subject": [
+          0.7655,
+          0.1345
+        ]
+      },
+      "hidden": {
+        "n": 145,
+        "late_hidden": 0,
+        "late_new": 15,
+        "late_other": 5,
+        "late_none": 125,
+        "late_hidden_rate": 0.0,
+        "late_new_rate": 0.1034,
+        "late_other_rate": 0.0345,
+        "late_none_rate": 0.8621
+      },
+      "none_no_confirm": 2,
+      "none_no_selection": 24,
+      "unplanned": 8
+    }
+  },
+  "deliver_correct_each_subject": {
+    "fbcca": {
+      "1": 0.7143,
+      "2": 0.0833,
+      "3": 0.6667,
+      "4": 0.75,
+      "5": 0.6667,
+      "6": 0.75,
+      "7": 0.8667,
+      "8": 0.9286,
+      "9": 0.8667,
+      "10": 0.6786,
+      "11": 0.9318,
+      "12": 0.963
+    },
+    "trained": {
+      "1": 0.5714,
+      "2": 0.5833,
+      "3": 0.5833,
+      "4": 0.375,
+      "5": 0.4167,
+      "6": 0.5714,
+      "7": 0.2667,
+      "8": 0.9286,
+      "9": 0.5,
+      "10": 0.75,
+      "11": 0.7955,
+      "12": 0.9259
+    },
+    "chosen": {
+      "1": 0.5714,
+      "2": 0.5833,
+      "3": 0.6667,
+      "4": 0.75,
+      "5": 0.6667,
+      "6": 0.75,
+      "7": 0.8667,
+      "8": 0.9286,
+      "9": 0.8667,
+      "10": 0.6786,
+      "11": 0.9318,
+      "12": 0.9259
+    }
+  },
+  "note": "평균, 표준편차(사람 12명 기준). 턱 힘주기는 합성 근전도(뇌파 RMS의 5배), 가림은 장면 대본이다."
+}

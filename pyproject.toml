@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eegxr"
-version = "0.3.0"
+version = "0.4.0"
 description = "뇌파로 사람을 선택하는 XR 협동 입력 오픈소스 툴킷"
 readme = "README.md"
 license = "MIT"

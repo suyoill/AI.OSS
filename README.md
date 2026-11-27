@@ -63,6 +63,7 @@ flowchart LR
 | 가려진 사람에게 전달된 명령 (145번) | 기준 방식 100건(69.0%) → 본 방법 **0건** |
 | 바라보며 턱으로 확정 (286번) | 맞는 사람에게 **80.8%**, 다른 사람에게 7.3%, 전달 안 됨 11.9% |
 | 휴식 17.9분 동안 잘못 나간 명령 | **0건** |
+| 보정 2분으로 학습한 판별 모델과 견주기 | 평균은 학습 없는 방식이 높다(2초 창 82.8% 대 69.2%). 반응이 약한 사람은 전달률 8.3% → 58.3% |
 | 확정 순간의 창으로 새로 판별하면 | 전달률 1.0% (결과를 붙잡아 두면 80.8%) |
 | 이어폰 동작 센서로 고개 동작 인식 (실제 기록 20명) | 끄덕임 **90.7%**, 가로젓기 **99.5%**, 서로 혼동 0건 |
 | 뇌파로 고르고 끄덕여 확정 (281번) | 맞는 사람에게 **75.4%**, 가로저어 취소 99.1% |
@@ -72,7 +73,7 @@ flowchart LR
 | 뇌파만으로 화면 전환 | 표시자 2초 응시 72.4%, 눈 감기는 5초 안 43.0%(보조 수단) |
 | 깜빡임 총량 상한 (무작위 장면 1만 개) | 상한 초과 10.6% → 0% |
 | 무선 손실 흉내 (0~5%) | 넣은 결측 수 = 찾은 결측 수 (4조건 모두) |
-| 시험 | 118개 통과 (GitHub Actions, Python 3.11·3.12) |
+| 시험 | 124개 통과 (GitHub Actions, Python 3.11·3.12) |
 
 뇌파와 시선 전환은 실제 기록이고, 가림과 턱 힘주기는 가정(장면 대본, 합성 근전도)이다. 고개 동작은 실제 이어폰 기록이다.
 화면 전환은 이 기록들과 VR 헤드셋의 머리 움직임 기록(48명), 눈을 뜨고 감은 뇌파(109명)를 재생해 쟀다. 실제 헤드셋과 드론으로 한 실험은 아니다.
@@ -90,6 +91,7 @@ flowchart LR
 | `motion` | 이어폰·헤드셋 관성 센서로 고개 끄덕임·가로젓기 인식, 에어팟 동작 기록(CSV) 읽기 |
 | `modes` | 화면 전환(VR·AR·FPV): 턱 한 번·두 번 구분, 전환 규칙, 표시자 응시, 끊긴 영상에서 돌아오기 |
 | `streaming` | 연속 뇌파용 FBCCA. 후보 주파수만 계산, 결측 구간 표시 |
+| `riemann` | 보정 기록으로 학습하는 판별 모델(공분산 행렬의 리만 거리). 휴식도 하나의 상태로 학습 |
 | `stimulus` | 정현파 자극, 변조 깊이·자극량 상한, 늦은 프레임 기록, 묶음 표시자 |
 | `clock` | 측정 회로 시계를 처리부 시계로 변환(t_p = a × t_m + b) |
 | `quality` | 전극 접촉 품질(이탈 신호, 전원 잡음, 진폭)과 판별 보류 |
@@ -108,7 +110,7 @@ flowchart LR
 python -m venv .venv
 .venv/Scripts/activate          # 맥·리눅스: source .venv/bin/activate
 pip install -e ".[dev,lsl,analysis]"
-pytest -q                                    # 시험 118개
+pytest -q                                    # 시험 124개
 python scripts/download_kalunga2016.py       # 공개 뇌파 110MB 받기
 python scripts/run_kalunga2016.py            # 판별기 평가
 python scripts/run_person_selection.py       # 사람 선택 재생 실험 (약 12분)
@@ -122,6 +124,7 @@ python scripts/download_avtrack360.py        # 공개 VR 헤드셋 머리 회전
 python scripts/run_head_switch.py            # 화면 전환: 고개 기울이기
 python scripts/download_eegbci.py            # 눈 뜬·감은 공개 뇌파 280MB 받기
 python scripts/run_eyes_closed.py            # 화면 전환: 눈 감기
+python scripts/run_trained_decoder.py        # 보정 기록으로 학습한 판별 모델과 견주기 (약 15분)
 python scripts/run_logic_sims.py             # 깜빡임 총량, 상호 선택
 python scripts/make_deck_figures.py          # 발표 덱에 넣을 그래프와 그림 만들기
 python scripts/run_simulations.py            # 합성 신호 시뮬레이션
