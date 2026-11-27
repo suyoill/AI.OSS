@@ -128,3 +128,24 @@ section.tint .figcard { background: var(--card); }
 .card.tight .num { font-size: 96px; letter-spacing: -2px; }
 .card.mini { padding: 24px 36px; gap: 4px; flex: none; }
 .card.mini .t { font-size: 36px; }
+.card.mid { justify-content: center; }
+
+/* 줄바꿈: Slides는 word-break와 text-wrap을 읽지 않아 한글이 낱말 중간에서 끊긴다.
+   두 줄이 되는 문장은 슬라이드에서 <br>로 끊는 자리를 직접 정한다. */
+
+/* 칩, 막대, 큰 숫자 한 쌍, 표의 상태 색 */
+.lab { font-size: 24px; font-weight: 700; color: var(--sub); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips p { font-size: 24px; font-weight: 700; line-height: 1.3; padding: 8px 18px; border-radius: 64px; background: var(--card); color: var(--ink); }
+section.tint .chips p { background: var(--tint); }
+.chips.blue p { background: var(--bluebg); color: var(--blue); }
+.meter { display: flex; flex-direction: column; gap: 8px; }
+.mrow { display: flex; justify-content: space-between; align-items: flex-end; }
+.mlab { font-size: 28px; color: var(--sub); }
+.mval { font-size: 32px; font-weight: 900; color: var(--blue); }
+.mtrack { height: 20px; border-radius: 10px; background: var(--line); }
+.mfill { height: 20px; border-radius: 10px; background: var(--blue); }
+.pair { display: flex; gap: 56px; align-items: flex-end; }
+.s-ok { color: var(--blue); }
+.s-part { color: var(--red); }
+.s-next { color: var(--sub); }

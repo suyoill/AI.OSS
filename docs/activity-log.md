@@ -23,6 +23,7 @@
 | 2026-11-27 | 화면 전환 입력 네 가지를 실제 뇌파, 실제 머리 움직임 기록(이어폰·에어팟·VR 헤드셋 48명), 눈 뜬·감은 뇌파 109명으로 평가 | `docs/results/mode_*` |
 | 2026-11-27 | 평가 중 응시 전환이 선택 상태에 얹혀 잘못 전환되는 문제를 찾아 고침 | `src/eegxr/modes.py`, `selector.py` |
 | 2026-11-27 | 발표 덱을 글 위주에서 그림과 그래프 위주로 바꿈: 결과 그래프 4장, 설명 그림 5장, 구상 이미지 2장 | `scripts/make_deck_figures.py`, `docs/presentation/deck/assets` |
+| 2026-11-27 | 게시된 덱 20장을 모두 열어 확인: 낱말 중간에서 끊기던 줄바꿈을 고치고, 과정 장을 칩·막대·숫자로, 정리 표의 상태를 기호와 색으로 바꿈 | `docs/presentation/deck/README.md`, `docs/presentation/deck/slides` |
 | 2026-12-03 | 최종발표(예정) | 발표 자료 |
 
 ## 계획 점검 요약 (그릴미 8회)
