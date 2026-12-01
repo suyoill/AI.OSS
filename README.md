@@ -193,7 +193,7 @@ config/           시험용 LSL 설정(이 PC 안에서만 찾기)
 
 ## 기록과 협업
 
-- 결과보고서: [docs/final-report.md](docs/final-report.md) · 발표 대본: [docs/presentation/script.md](docs/presentation/script.md)
+- 결과보고서: [docs/final-report.md](docs/final-report.md)
 - 활동 기록: [docs/activity-log.md](docs/activity-log.md) · 개발 보조 AI 사용과 검증: [AI_USAGE.md](AI_USAGE.md)
 - 사용한 오픈소스·데이터와 라이선스: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 - 변경은 기능 단위로 나누어 올리고, GitHub Actions가 시험을 자동으로 돌린다. 개발 보조 AI가 만든 변경은 커밋에 표시한다.
