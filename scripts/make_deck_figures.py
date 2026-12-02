@@ -11,6 +11,8 @@ docs/presentation은 발표 준비 폴더라 저장소에 올리지 않는다(.g
 - switch_timeline.png: 턱 한 번은 명령, 턱 두 번은 화면 전환(실제 뇌파 재생, 턱 힘주기는 합성 근전도)
 - how_scene.png, core_*.png: 방법을 설명하는 그림(자료가 아니라 설명용 그림이다)
 - use_scene.png: 활용 예시. 드론 FPV에서 당황하면 드론을 세우고 옆 사람에게 조종을 넘기는 장면(구상 그림이다)
+- car_scene.png: 자동차 구상. 부딪힌 뒤에도 가속 페달을 밟을 때 지금(또 부딪힌다)과 구상(가속을 끊어 선다)의 갈래(구상 그림이다)
+- accuracy_chance.png: accuracy.png와 같은 자료에 세로축을 30% 아래부터 보이고 "찍으면 33%" 기준선을 더한 판
 
 사용법:
     python scripts/make_deck_figures.py [그림 이름 ...]
@@ -80,6 +82,37 @@ def accuracy(plt):
     ax.spines["bottom"].set_color(GRID)
     fig.subplots_adjust(left=0.15, right=0.77, top=0.93, bottom=0.17)
     save(fig, "accuracy.png")
+
+
+def accuracy_chance(plt):
+    """accuracy()와 같은 자료와 모양. 세로축을 30% 아래부터 보이고, 셋 중 하나를 찍을 때의 33% 기준선을 더했다."""
+    k = json.loads((RESULTS / "kalunga_summary.json").read_text(encoding="utf-8"))["three_class"]
+    w = [1, 2, 3, 4, 5]
+    fb = [100 * k[f"FBCCA_{i}s"][0] for i in w]
+    cca = [100 * k[f"CCA_{i}s"][0] for i in w]
+    chance = 100 / 3   # 세 가지 가운데 하나를 찍어서 맞힐 비율
+    gap = 2.9          # 꼬리표와 선 사이. 세로축이 넓어진 만큼 키워서 accuracy()의 2.0과 화면에서 같은 거리다
+    fig, ax = plt.subplots(figsize=(5.6, 2.9))
+    ax.axhline(80, color=INK, lw=2, ls=(0, (5, 5)))
+    ax.text(5.0, 80 - gap, "목표 80%", va="top", ha="right", color=INK, fontsize=FS - 3)
+    ax.axhline(chance, color=MUTE, lw=2, ls=(0, (5, 5)))
+    ax.text(5.18, chance, "찍으면 33%", va="center", ha="left", color=SUB, fontsize=FS - 3)
+    ax.plot(w, cca, color=MUTE, lw=3.5, marker="o", ms=9, clip_on=False)
+    ax.plot(w, fb, color=BLUE, lw=5, marker="o", ms=12, clip_on=False)
+    ax.plot([2], [fb[1]], marker="o", ms=21, mfc="none", mec=BLUE, mew=3, clip_on=False)
+    ax.text(1.835, fb[1] + gap, f"{fb[1]:.1f}%", ha="right", va="bottom", color=BLUE)
+    ax.text(5.18, fb[-1] + 3.2, "FBCCA", va="center", ha="left", color=BLUE, fontsize=FS - 3)
+    ax.text(5.18, cca[-1] + 0.5, "기본 CCA", va="center", ha="left", color=MUTE, fontsize=FS - 3)   # 80% 점선 끝보다 위에 둔다
+    ax.set(xlim=(0.8, 5.05), ylim=(28, 100), xticks=w, yticks=[40, 60, 80, 100])
+    ax.set_xticklabels([f"{i}초" for i in w])
+    ax.set_yticklabels(["40%", "60%", "80%", "100%"])
+    ax.tick_params(labelsize=FS - 2)
+    ax.grid(axis="y", color=GRID, lw=1.5)
+    ax.set_axisbelow(True)
+    ax.spines["left"].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    fig.subplots_adjust(left=0.15, right=0.755, top=0.93, bottom=0.17)   # 오른쪽 꼬리표가 길어져 accuracy()보다 조금 좁다
+    save(fig, "accuracy_chance.png")
 
 
 # ---------------------------------------------------------------- 재생 장면에 쓰는 도우미
@@ -465,9 +498,111 @@ def use_scene(plt):
     save(fig, "use_scene.png")
 
 
+def round_poly(points, r):
+    """모서리를 둥글린 다각형의 경로. r은 둥글리는 길이(하나, 또는 꼭짓점마다 하나)."""
+    from matplotlib.path import Path as MPath
+
+    pts = np.asarray(points, float)
+    rs = np.broadcast_to(np.asarray(r, float), len(pts))
+    verts, codes = [], []
+    for i in range(len(pts)):
+        p0, p1, p2 = pts[i - 1], pts[i], pts[(i + 1) % len(pts)]
+        d0, d2 = np.linalg.norm(p0 - p1), np.linalg.norm(p2 - p1)
+        verts += [p1 + (p0 - p1) * min(rs[i], d0 / 2) / d0, p1, p1 + (p2 - p1) * min(rs[i], d2 / 2) / d2]
+        codes += [MPath.LINETO if i else MPath.MOVETO, MPath.CURVE3, MPath.CURVE3]
+    return MPath(verts + [verts[0]], codes + [MPath.CLOSEPOLY])
+
+
+def car(ax, x, y, s=1.0, color=INK):
+    """옆에서 본 자동차(오른쪽이 앞): 몸통, 지붕과 창, 바퀴 둘. (x, y)는 바닥 가운데, 길이 1.2s, 높이 0.6s."""
+    from matplotlib.patches import Circle, PathPatch
+
+    def shape(points, r, fc, z):
+        ax.add_patch(PathPatch(round_poly([(x + s * a, y + s * b) for a, b in points], s * np.asarray(r)), fc=fc, ec="none",
+                               zorder=z))
+
+    def arch(cx):   # 바퀴 둘레의 틈: 몸통 아래쪽을 바퀴보다 조금 크게 파낸다
+        return [(cx + 0.185 * np.cos(a), 0.15 + 0.185 * np.sin(a)) for a in np.radians(np.linspace(-6.2, 186.2, 25))]
+
+    top = [(-0.6, 0.13), (-0.6, 0.37), (-0.43, 0.4), (-0.27, 0.6), (0.08, 0.6), (0.28, 0.41), (0.56, 0.37), (0.6, 0.3), (0.6, 0.13)]
+    cut = arch(0.36) + arch(-0.36)
+    shape(top + cut, [0.08] * len(top) + [0.02] * len(cut), color, 4)
+    shape([(-0.356, 0.42), (-0.252, 0.55), (-0.1, 0.55), (-0.1, 0.42)], 0.03, "white", 5)
+    shape([(-0.045, 0.42), (-0.045, 0.55), (0.068, 0.55), (0.204, 0.42)], 0.03, "white", 5)
+    for cx in (-0.36, 0.36):
+        ax.add_patch(Circle((x + s * cx, y + 0.15 * s), 0.15 * s, fc=color, ec="none", zorder=5))
+        ax.add_patch(Circle((x + s * cx, y + 0.15 * s), 0.06 * s, fc="white", ec="none", zorder=6))
+
+
+def block(ax, x, y, w=0.32, h=0.7):
+    """장애물: 회색 블록. (x, y)는 왼쪽 아래."""
+    from matplotlib.patches import FancyBboxPatch
+
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.08", fc=MUTE, ec="none", zorder=3))
+
+
+def bang(ax, x, y):
+    """빨간 원 안의 흰 느낌표(use_scene의 것과 같다)."""
+    from matplotlib.patches import Circle
+
+    ax.add_patch(Circle((x, y), 0.24, fc=RED, ec="none", zorder=8))
+    ax.text(x, y - 0.01, "!", ha="center", va="center", color="white", fontsize=FS + 2, zorder=9)
+
+
+def tag_pill(ax, x, y, text, fc, color, w=1.0):
+    """알약 꼬리표(mode_pill과 같은 높이와 글자 크기, 색과 너비만 고른다)."""
+    from matplotlib.patches import FancyBboxPatch
+
+    h = 0.44
+    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle=f"round,pad=0,rounding_size={h / 2}",
+                                fc=fc, ec="none", zorder=6))
+    ax.text(x, y - 0.01, text, ha="center", va="center", color=color, fontsize=FS - 1, zorder=7)
+
+
+def car_scene(plt):
+    """자동차 구상: 부딪힌 뒤에도 가속 페달을 밟을 때, 지금은 또 부딪히고 구상에서는 가속을 끊어 선다(구상 그림이다)."""
+    from matplotlib.patches import Circle, PathPatch
+    from matplotlib.path import Path as MPath
+
+    fig, ax = canvas(plt, 11.0, 3.4)
+    mid = 0.3                              # 자동차 바닥에서 가운데까지
+    g0, g1, g2 = 1.32, 2.25, 0.63          # 바닥 높이: 가운데 줄, 위 갈래, 아래 갈래
+    wall = 10.35                           # 두 갈래의 다음 장애물은 같은 자리에 있다
+    # 1. 부딪힌다
+    car(ax, 0.9, g0)
+    block(ax, 1.5, g0)
+    bang(ax, 1.5, g0 + 0.7)
+    ax.text(2.37, g0 + mid, "›", ha="center", va="center", color=SOFT, fontsize=FS + 22, zorder=1)
+    # 2. 가속 페달을 계속 밟는다
+    car(ax, 4.14, g0)
+    speed_lines(ax, 3.42, g0 + mid, RED)
+    tag_pill(ax, 4.14, g0 + 0.94, "가속", REDBG, RED)
+    # 갈래: 옅은 화살표가 위아래로 갈라져 꼬리표를 가리킨다
+    for y1 in (g1 + mid, g2 + mid):
+        ax.add_patch(PathPatch(MPath([(4.95, g0 + mid), (5.19, g0 + mid), (5.19, y1), (5.43, y1), (5.59, y1)],
+                                     [MPath.MOVETO, MPath.CURVE4, MPath.CURVE4, MPath.CURVE4, MPath.LINETO]),
+                               fc="none", ec=SOFT, lw=3.5, capstyle="round", zorder=1))
+        ax.plot([5.49, 5.59, 5.49], [y1 + 0.1, y1, y1 - 0.1], color=SOFT, lw=3.5, solid_capstyle="round",
+                solid_joinstyle="round", zorder=1)
+    # 위 갈래. 지금: 그대로 달려 다음 장애물에 또 부딪힌다
+    tag_pill(ax, 6.2, g1 + mid, "지금", MUTE, "white")
+    car(ax, wall - 0.6, g1)
+    speed_lines(ax, wall - 1.32, g1 + mid, RED)
+    block(ax, wall, g1)
+    bang(ax, wall, g1 + 0.7)
+    # 아래 갈래. 구상: 가속을 끊어 그 자리에 서고, 다음 장애물에 닿지 않는다
+    tag_pill(ax, 6.2, g2 + mid, "구상", BLUE, "white")
+    car(ax, 7.7, g2)
+    ax.add_patch(Circle((7.7, g2 + mid), 0.73, fc="none", ec=BLUE, lw=2.5, ls=(0, (3, 3)), zorder=3))
+    tag_pill(ax, 7.7, g2 + mid + 0.73 + 0.32, "가속 차단", BLUEBG, BLUE, w=1.6)
+    block(ax, wall, g2)
+    save(fig, "car_scene.png")
+
+
 FIGURES = {"accuracy": accuracy, "proof_timeline": proof_timeline, "switch_timeline": switch_timeline,
            "motion_trace": motion_trace, "how_scene": how_scene,
-           "core_hidden": core_hidden, "core_freeze": core_freeze, "core_dose": core_dose, "use_scene": use_scene}
+           "core_hidden": core_hidden, "core_freeze": core_freeze, "core_dose": core_dose, "use_scene": use_scene,
+           "car_scene": car_scene, "accuracy_chance": accuracy_chance}
 
 
 def main() -> int:

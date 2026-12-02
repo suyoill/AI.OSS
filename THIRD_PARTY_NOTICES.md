@@ -7,11 +7,12 @@
 | NumPy | 배열 계산 전반 | BSD-3-Clause |
 | SciPy | 필터(체비셰프·버터워스), 신호 처리 | BSD-3-Clause |
 | Matplotlib | 결과 그림 | Matplotlib License(PSF 기반) |
-| MNE-Python | 공개 데이터(.fif) 읽기 | BSD-3-Clause |
+| MNE-Python | 공개 뇌파 파일(.fif, EDF, EEGLAB .set) 읽기와 자극 이벤트 추출 | BSD-3-Clause |
 | pylsl / liblsl | Lab Streaming Layer 내보내기(선택) | MIT |
 | pytest | 시험 | MIT |
 
 라이선스 확인 방법: 각 프로젝트 저장소의 LICENSE 파일을 직접 열어 확인했다(2026-11-27).
+자동 시험과 패키지 빌드에 쓰는 주변 도구(actions/checkout, actions/setup-python, setuptools)는 MIT다(2026-12-03에 각 저장소의 LICENSE 파일로 확인). 코드에서 불러 쓰지는 않는다.
 GPL 계열 코드(예: MetaBCI)는 참고만 하고 섞지 않는다.
 
 ## 참고한 오픈소스 (코드를 가져오지 않음)
